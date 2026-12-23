@@ -1,627 +1,861 @@
-const WHATSAPP_NUMBER = '5599984731371';
-const ADDRESS_TEXT = 'Ateliê Sândalo — Av. Bernardo Sayão, 1180, Sala 04, Centro, Imperatriz - MA, CEP 65900-490';
+/* ==========================================================================
+   ATELIÊ SÂNDALO v3 — INTERACTIVE ENGINE
+   - Floating Morphing Header
+   - Hero Story Cover Auto-Cycle + Tap Controls
+   - 2 Smooth Auto-Gliding + Finger/Mouse Draggable Infinite Carousels
+   - 12-Protocol Filterable Catalog + Bottom-Sheet Editorial Modal
+   - Floating "Meu Ritual" Concierge Drawer with Live Price/Duration + WhatsApp
+   - Interactive Before/After Slider + Scroll-Driven Gold Timeline
+   - Full-Screen Swipeable Lightbox + LGPD Modal
+   ========================================================================== */
 
-const UNIVERSES = {
-  facial: {
-    tag: 'Facial & Pele',
-    title: 'Pele luminosa, calma e tratada na medida exata',
-    desc: 'Avaliação individual da barreira cutânea antes de cada sessão, com dermocosméticos suaves e extração delicada.',
-    imgWebp: 'assets/img/protocolo-facial.webp',
-    imgJpg: 'assets/img/protocolo-facial.jpg',
-    alt: 'Protocolo facial botânico no Ateliê Sândalo',
-    items: [
-      {
-        id: 'limpeza',
-        name: 'Limpeza de Pele Botânica',
-        price: 180,
-        priceLabel: 'R$ 180',
-        mins: 75,
-        freq: 'A cada 30 a 45 dias',
-        short: 'Desobstrução suave de poros, vapor de ozônio, alta frequência e máscara calmante de camomila.',
-        steps: [
-          'Higienização dupla e esfoliação enzimática sem abrasão',
-          'Emoliência térmica com vapor de ozônio para extração confortável',
-          'Alta frequência bactericida e drenagem facial descongestiva',
-          'Máscara calmante botânica e finalização com FPS + sérum',
-        ],
-        aftercare: 'Evite exposição solar direta nas primeiras 24h e mantenha protetor solar reaplicado.',
-      },
-      {
-        id: 'hidragloss',
-        name: 'Revitalização & Hidragloss',
-        price: 210,
-        priceLabel: 'R$ 210',
-        mins: 50,
-        freq: 'A cada 21 dias ou pré-evento',
-        short: 'Reposição intensa de água e viço imediato com ácido hialurônico, niacinamida e LED regenerador.',
-        steps: [
-          'Preparo antioxidante com vitamina C estabilizada',
-          'Infusão de sérum hialurônico com massagem lift facial',
-          'Fotobiomodulação em LED âmbar para luminosidade imediata',
-          'Finalização efeito pele hidratada e viçosa',
-        ],
-        aftercare: 'Sem tempo de recuperação — você já sai pronta para compromissos e maquiagem leve.',
-      },
-      {
-        id: 'peeling',
-        name: 'Peeling de Diamante + LED',
-        price: 195,
-        priceLabel: 'R$ 195',
-        mins: 60,
-        freq: 'Pacotes de 3 a 4 sessões',
-        short: 'Microesfoliação controlada que uniformiza manchas leves, suaviza textura e estimula renovação.',
-        steps: [
-          'Avaliação do fototipo e sensibilidade da pele',
-          'Microdermoabrasão com ponteira de diamante esterilizada',
-          'Máscara calmante de peptídeos e pantenol',
-          'Sessão de LED calmante e blindagem solar',
-        ],
-        aftercare: 'Suspenda ácidos em casa por 3 dias e capriche na hidratação facial.',
-      },
-    ],
-  },
-  massagem: {
-    tag: 'Massagens & Corpo',
-    title: 'Alívio real de tensões e sensação imediata de leveza',
-    desc: 'Cabine silenciosa, maca aquecida e óleos essenciais mornos para desacelerar corpo e mente.',
-    imgWebp: 'assets/img/protocolo-massagem.webp',
-    imgJpg: 'assets/img/protocolo-massagem.jpg',
-    alt: 'Massagem relaxante e drenagem linfática no Ateliê Sândalo',
-    items: [
-      {
-        id: 'drenagem',
-        name: 'Drenagem Linfática Manual',
-        price: 150,
-        priceLabel: 'R$ 150',
-        mins: 60,
-        freq: '1x a 2x por semana',
-        short: 'Manobras rítmicas e suaves que reduzem retenção de líquidos, inchaço em pernas e cansaço corporal.',
-        steps: [
-          'Abertura suave dos gânglios linfáticos com respiração guiada',
-          'Manobras lentas e precisas em membros inferiores, abdômen e braços',
-          'Uso de creme neutro botânico com toque seco',
-          'Orientações de hidratação pós-sessão',
-        ],
-        aftercare: 'Aumente a ingestão de água nas 24h seguintes para potencializar o desinchaço.',
-      },
-      {
-        id: 'relaxante',
-        name: 'Massagem Relaxante Sândalo',
-        price: 165,
-        priceLabel: 'R$ 165',
-        mins: 60,
-        freq: 'Quinzenal ou sempre que precisar',
-        short: 'Aromaterapia morna de sândalo e lavanda com foco em cervical, ombros, lombar e couro cabeludo.',
-        steps: [
-          'Escolha da essência aromática e ajuste de temperatura da maca',
-          'Liberação miofascial suave em trapézio, pescoço e costas',
-          'Alongamentos passivos e compressas mornas nos pés',
-          'Chá calmante servido ao encerrar a sessão',
-        ],
-        aftercare: 'Reserve alguns minutos tranquilos após a sessão para prolongar o relaxamento.',
-      },
-      {
-        id: 'pedras',
-        name: 'Pedras Quentes & Modeladora',
-        price: 190,
-        priceLabel: 'R$ 190',
-        mins: 75,
-        freq: 'Semanal ou quinzenal',
-        short: 'Calor terapêutico de pedras vulcânicas combinado a manobras firmes para contorno e alívio muscular.',
-        steps: [
-          'Aquecimento muscular com pedras vulcânicas lisas em temperatura segura',
-          'Manobras modeladoras localizadas com ativos termoativos suaves',
-          'Descompressão lombar e cervical profunda',
-          'Finalização hidratante com óleo vegetal morno',
-        ],
-        aftercare: 'Evite banho muito frio logo após a sessão para preservar o conforto térmico.',
-      },
-    ],
-  },
-  cilios: {
-    tag: 'Cílios & Sobrancelhas',
-    title: 'Visagismo do olhar com leveza e naturalidade',
-    desc: 'Cada curvatura e espessura é mapeada para harmonizar com o formato dos seus olhos sem sobrecarregar os fios.',
-    imgWebp: 'assets/img/protocolo-cilios.webp',
-    imgJpg: 'assets/img/protocolo-cilios.jpg',
-    alt: 'Lash lifting e design de sobrancelhas no Ateliê Sândalo',
-    items: [
-      {
-        id: 'lash',
-        name: 'Lash Lifting + Nutrição',
-        price: 145,
-        priceLabel: 'R$ 145',
-        mins: 50,
-        freq: 'A cada 5 a 7 semanas',
-        short: 'Curvatura, alinhamento e tintura suave dos seus próprios cílios, com tratamento de queratina.',
-        steps: [
-          'Higienização ocular e escolha do molde de curvatura ideal',
-          'Levantamento gentil dos fios naturais desde a raiz',
-          'Tintura suave para efeito máscara natural',
-          'Nutrição final com sérum de queratina e vitaminas',
-        ],
-        aftercare: 'Evite molhar os olhos ou usar vapor quente nas primeiras 24 horas.',
-      },
-      {
-        id: 'volume',
-        name: 'Extensão Volume Brasileiro',
-        price: 190,
-        priceLabel: 'R$ 190',
-        mins: 110,
-        freq: 'Manutenção a cada 15–21 dias',
-        short: 'Fios tecnológicos em formato Y que entregam preenchimento elegante, leveza e excelente retenção.',
-        steps: [
-          'Mapeamento visagista personalizado (gatinho, boneca ou natural)',
-          'Isolamento fio a fio respeitando a saúde do cílio natural',
-          'Aplicação com adesivo de baixa emissão e secagem precisa',
-          'Escovinha higienizada de cortesia e guia de cuidados',
-        ],
-        aftercare: 'Higienize diariamente com shampoo neutro diluído e evite demaquilantes bifásicos.',
-      },
-      {
-        id: 'brow',
-        name: 'Design & Brow Lamination',
-        price: 135,
-        priceLabel: 'R$ 135',
-        mins: 45,
-        freq: 'A cada 4 a 6 semanas',
-        short: 'Alinhamento dos fios das sobrancelhas com efeito encorpado, limpo e sob medida para o seu rosto.',
-        steps: [
-          'Marcação geométrica respeitando a simetria natural',
-          'Alinhamento e nutrição dos fios com produto dermatológico',
-          'Epiliação limpa na pinça ou linha egípcia',
-          'Finalização calmante com gel de aloe vera',
-        ],
-        aftercare: 'Penteie os fios para cima pela manhã e evite esfoliantes na área por 48h.',
-      },
-    ],
-  },
-  depilacao: {
-    tag: 'Depilação & Cuidados',
-    title: 'Pele lisa com conforto térmico e protocolo calmante',
-    desc: 'Tecnologia de resfriamento e cuidados pós-depilatórios que protegem até as peles mais sensíveis.',
-    imgWebp: 'assets/img/protocolo-depilacao.webp',
-    imgJpg: 'assets/img/protocolo-depilacao.jpg',
-    alt: 'Depilação a laser confortável em cabine privativa no Ateliê Sândalo',
-    items: [
-      {
-        id: 'laser',
-        name: 'Depilação a Laser LED',
-        price: 120,
-        priceLabel: 'A partir de R$ 120',
-        mins: 30,
-        freq: 'Sessões a cada 30–45 dias',
-        short: 'Ponteira ultra-resfriada segura para diversos fototipos, reduzindo foliculite e pelos encravados.',
-        steps: [
-          'Avaliação do fototipo e regulagem personalizada de energia',
-          'Aplicação de gel condutor refrigerado',
-          'Disparos rápidos com ponteira fria para máximo conforto',
-          'Finalização com loção calmante de pantenol e aloe',
-        ],
-        aftercare: 'Use roupas leves no dia, evite sol direto por 7 dias e hidrate bem a região.',
-      },
-      {
-        id: 'cera',
-        name: 'Depilação com Cera Morna',
-        price: 95,
-        priceLabel: 'A partir de R$ 95',
-        mins: 40,
-        freq: 'A cada 20 a 30 dias',
-        short: 'Cera hidrossolúvel em baixa temperatura, 100% descartável, ideal para peles delicadas.',
-        steps: [
-          'Assepsia suave pré-depilatória com loção refrescante',
-          'Aplicação em camadas finas com temperatura controlada',
-          'Remoção precisa reduzindo irritação e vermelhidão',
-          'Óleo seco calmante de calêndula pós-procedimento',
-        ],
-        aftercare: 'Evite desodorantes com álcool e academia nas primeiras 12 horas.',
-      },
-      {
-        id: 'clareamento',
-        name: 'Clareamento Íntimo & Axilas',
-        price: 160,
-        priceLabel: 'R$ 160',
-        mins: 45,
-        freq: 'Quinzenal (3 a 5 sessões)',
-        short: 'Protocolo gradual com ativos despigmentantes seguros para uniformizar o tom de áreas sensíveis.',
-        steps: [
-          'Limpeza suave e preparo enzimático da região',
-          'Aplicação de blend clareador dermatológico não irritativo',
-          'LED regenerador para acalmar e potencializar ativos',
-          'Prescrição de cuidados simples de manutenção em casa',
-        ],
-        aftercare: 'Evite atrito excessivo e siga a hidratação diária recomendada pela esteticista.',
-      },
-    ],
-  },
-};
+(() => {
+  'use strict';
 
-const ALL_ITEMS = Object.entries(UNIVERSES).flatMap(([uKey, u]) =>
-  u.items.map((item) => ({ ...item, universeKey: uKey, universeTag: u.tag, imgWebp: u.imgWebp, imgJpg: u.imgJpg }))
-);
+  const WA_NUMBER = '5599984731371';
 
-const GALLERY_PHOTOS = [
-  { webp: 'assets/img/ambiente-spa.webp', jpg: 'assets/img/ambiente-spa.jpg', title: 'Cabine Principal Sândalo', sub: 'Luz natural, linho cru e silêncio absoluto' },
-  { webp: 'assets/img/protocolo-facial.webp', jpg: 'assets/img/protocolo-facial.jpg', title: 'Ritual Facial Botânico', sub: 'Dermocosmética de alta performance' },
-  { webp: 'assets/img/protocolo-massagem.webp', jpg: 'assets/img/protocolo-massagem.jpg', title: 'Terapia Corporal & Aromas', sub: 'Óleos essenciais mornos e drenagem manual' },
-  { webp: 'assets/img/protocolo-cilios.webp', jpg: 'assets/img/protocolo-cilios.jpg', title: 'Visagismo do Olhar', sub: 'Lash lifting, extensão e brow lamination' },
-  { webp: 'assets/img/protocolo-depilacao.webp', jpg: 'assets/img/protocolo-depilacao.jpg', title: 'Depilação Confortável', sub: 'Laser LED resfriado e cuidado pós-sessão' },
-];
+  const PROCEDURES = [
+    // FACIAL (3)
+    {
+      id: 'limpeza-profunda',
+      cat: 'facial',
+      catLabel: 'Estética Facial',
+      title: 'Limpeza de Pele Botânica',
+      short: 'Desobstrução suave com vapor de ozônio, extração atraumática e máscara calmante.',
+      desc: 'Protocolo completo para renovar a textura da pele sem marcas ou vermelhidão excessiva, combinando emolientes naturais, LED terapêutico e hidratação restauradora.',
+      price: 190,
+      duration: 75,
+      freq: 'A cada 30–45 dias',
+      ideal: 'Todos os tipos de pele',
+      img: 'assets/img/protocolo-facial.webp',
+      fallback: 'assets/img/protocolo-facial.jpg',
+      steps: [
+        'Higienização botânica e esfoliação enzimática suave',
+        'Emoliência térmica com vapor de ozônio e extração cuidadosa',
+        'Alta frequência + LED calmante anti-inflamatório',
+        'Máscara de safira calmante + sérum hialurônico e FPS'
+      ],
+      care: 'Evitar maquiagem pesada e sol direto nas primeiras 24h; manter protetor solar FPS 50+.'
+    },
+    {
+      id: 'revitalizacao-glow',
+      cat: 'facial',
+      catLabel: 'Estética Facial',
+      title: 'Revitalização Glow & Vitamina C',
+      short: 'Luminosidade imediata, uniformização do tom e toque aveludado em 60 minutos.',
+      desc: 'Ideal para peles cansadas, opacas ou antes de eventos especiais. Combina peeling de diamante ultraleve, infusão de vitamina C estabilizada e drenagem facial com gua sha.',
+      price: 240,
+      duration: 60,
+      freq: 'Quinzenal ou pré-evento',
+      ideal: 'Pele opaca ou desidratada',
+      img: 'assets/img/hero-capa.webp',
+      fallback: 'assets/img/hero-capa.jpg',
+      steps: [
+        'Preparação da barreira cutânea com bruma termal',
+        'Microesfoliação iluminadora sem descamação visível',
+        'Infusão de Vitamina C pura + ácido ferúlico',
+        'Massagem escultora com gua sha de quartzo rosa'
+      ],
+      care: 'Pele pronta para eventos no mesmo dia. Reforçar hidratação e filtro solar.'
+    },
+    {
+      id: 'microagulhamento-colageno',
+      cat: 'facial',
+      catLabel: 'Estética Facial',
+      title: 'Indução de Colágeno & Poros',
+      short: 'Estímulo dérmico controlado para poros dilatados, textura irregular e linhas finas.',
+      desc: 'Técnica precisa com drug delivery estéril de fatores de crescimento e silício orgânico, devolvendo firmeza progressiva com anestésico tópico para máximo conforto.',
+      price: 360,
+      duration: 70,
+      freq: 'Mensal (3 sessões)',
+      ideal: 'Poros, textura e firmeza',
+      img: 'assets/img/ritual-skincare.webp',
+      fallback: 'assets/img/ritual-skincare.jpg',
+      steps: [
+        'Avaliação da espessura cutânea e anestésico tópico',
+        'Microcanais controlados com cartucho individual lacrado',
+        'Drug delivery de peptídeos bioidênticos e ácido hialurônico',
+        'LED regenerador para acelerar a recuperação'
+      ],
+      care: 'Não lavar o rosto por 6 horas; evitar piscina, sauna e ácidos por 5 dias.'
+    },
 
-const selectedRitual = new Set(['limpeza', 'relaxante']);
-let activeUniverse = 'facial';
-let activeLightboxIdx = 0;
+    // MASSAGENS (3)
+    {
+      id: 'drenagem-autoral',
+      cat: 'massagem',
+      catLabel: 'Massagens & Spa',
+      title: 'Drenagem Linfática Autoral',
+      short: 'Redução imediata de inchaço, sensação de leveza e contorno corporal suave.',
+      desc: 'Manobras rítmicas, precisas e indolores que estimulam o sistema linfático, aliviam retenção hídrica nas pernas e abdômen e promovem relaxamento profundo.',
+      price: 180,
+      duration: 60,
+      freq: '1 a 2x por semana',
+      ideal: 'Retenção e pernas cansadas',
+      img: 'assets/img/protocolo-massagem.webp',
+      fallback: 'assets/img/protocolo-massagem.jpg',
+      steps: [
+        'Respiração guiada com óleo essencial de lavanda',
+        'Abertura dos principais gânglios linfáticos',
+        'Manobras rítmicas de drenagem corporal completa',
+        'Finalização com creme drenante refrescante'
+      ],
+      care: 'Ingerir bastante água ao longo do dia para potencializar a eliminação de líquidos.'
+    },
+    {
+      id: 'ritual-pedras-quentes',
+      cat: 'massagem',
+      catLabel: 'Massagens & Spa',
+      title: 'Massagem Relaxante Pedras Quentes',
+      short: 'Calor terapêutico de basalto e óleos mornos para dissolver tensões musculares.',
+      desc: 'Experiência sensorial em maca aquecida com pedras de basalto aquecidas e blend botânico de sândalo, ideal para aliviar estresse, insônia e rigidez nos ombros.',
+      price: 220,
+      duration: 75,
+      freq: 'Quinzenal ou sempre que precisar',
+      ideal: 'Estresse e tensão muscular',
+      img: 'assets/img/ambiente-spa.webp',
+      fallback: 'assets/img/ambiente-spa.jpg',
+      steps: [
+        'Escalda-pés aromático com sais minerais',
+        'Deslizamento com óleo morno de sândalo e camomila',
+        'Terapia térmica com pedras vulcânicas na coluna e ombros',
+        'Massagem craniofacial relaxante de encerramento'
+      ],
+      care: 'Evitar banho muito frio logo após a sessão para preservar o relaxamento muscular.'
+    },
+    {
+      id: 'modeladora-escultora',
+      cat: 'massagem',
+      catLabel: 'Massagens & Spa',
+      title: 'Massagem Modeladora Escultora',
+      short: 'Ativação circulatória e definição de silhueta sem hematomas.',
+      desc: 'Técnica vigorosa e inteligente focada em cintura, flancos e coxas, associada a ativos termoativos suaves para melhorar o aspecto da celulite e firmeza.',
+      price: 195,
+      duration: 60,
+      freq: '2x por semana',
+      ideal: 'Contorno e circulação',
+      img: 'assets/img/protocolo-massagem.webp',
+      fallback: 'assets/img/protocolo-massagem.jpg',
+      steps: [
+        'Esfoliação corporal suave para permeação de ativos',
+        'Aplicação de creme firmador com cafeína vetorizada',
+        'Manobras escultoras direcionadas por região',
+        'Drenagem finalizadora para conforto imediato'
+      ],
+      care: 'Manter hidratação e rotina ativa potencializa a definição nas semanas seguintes.'
+    },
 
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('is-shown');
-  clearTimeout(window.__sandaloToast);
-  window.__sandaloToast = setTimeout(() => el.classList.remove('is-shown'), 2600);
-}
+    // CÍLIOS & SOBRANCELHAS (3)
+    {
+      id: 'lash-lifting',
+      cat: 'cilios',
+      catLabel: 'Cílios & Sobrancelhas',
+      title: 'Lash Lifting & Nutrição',
+      short: 'Curvatura natural dos seus próprios cílios com coloração e queratina.',
+      desc: 'Realça o olhar sem necessidade de extensões ou manutenção quinzenal. Curva, alinha, tinge e nutre os fios naturais com efeito elegante que dura até 6 semanas.',
+      price: 170,
+      duration: 60,
+      freq: 'A cada 45–60 dias',
+      ideal: 'Olhar marcante e natural',
+      img: 'assets/img/protocolo-cilios.webp',
+      fallback: 'assets/img/protocolo-cilios.jpg',
+      steps: [
+        'Higienização delicada da região dos olhos',
+        'Mapeamento do molde ideal para o formato do olho',
+        'Curvatura segura + tintura preta suave',
+        'Infusão de queratina e vitamina E nos fios'
+      ],
+      care: 'Não molhar os cílios nem usar vapor ou rímel à prova d’água nas primeiras 24h.'
+    },
+    {
+      id: 'brow-lamination',
+      cat: 'cilios',
+      catLabel: 'Cílios & Sobrancelhas',
+      title: 'Brow Lamination & Visagismo',
+      short: 'Alinhamento moderno que traz volume natural e moldura harmônica ao rosto.',
+      desc: 'Reposiciona os fios da sobrancelha para preencher falhas leves e criar um desenho polido, leve e personalizado ao seu formato facial.',
+      price: 165,
+      duration: 50,
+      freq: 'A cada 45 dias',
+      ideal: 'Sobrancelhas desalinhadas ou finas',
+      img: 'assets/img/protocolo-cilios.webp',
+      fallback: 'assets/img/protocolo-cilios.jpg',
+      steps: [
+        'Mapeamento visagista respeitando a arquitetura natural',
+        'Alinhamento com loção suave enriquecida',
+        'Design limpo com pinça de precisão',
+        'Hidratação profunda com sérum reconstrutor'
+      ],
+      care: 'Evitar água quente e esfoliantes na região nas primeiras 24 horas.'
+    },
+    {
+      id: 'design-estrategico',
+      cat: 'cilios',
+      catLabel: 'Cílios & Sobrancelhas',
+      title: 'Design Estratégico + Henna Soft',
+      short: 'Acabamento sombreado natural que valoriza o olhar sem pesar.',
+      desc: 'Design personalizado com mapeamento milimétrico e opção de henna degradê suave para corrigir pequenas assimetrias com naturalidade absoluta.',
+      price: 85,
+      duration: 40,
+      freq: 'A cada 20–25 dias',
+      ideal: 'Manutenção elegante do olhar',
+      img: 'assets/img/hero-estetica.webp',
+      fallback: 'assets/img/hero-estetica.jpg',
+      steps: [
+        'Limpeza e análise de simetria facial',
+        'Design preciso na pinça e linha egípcia',
+        'Aplicação de henna degradê sob medida (opcional)',
+        'Finalização com gel calmante de aloe vera'
+      ],
+      care: 'Evitar demaquilantes bifásicos diretamente sobre a sobrancelha para maior durabilidade.'
+    },
 
-function copyText(text, feedback) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast(feedback)).catch(() => fallbackCopy(text, feedback));
-  } else {
-    fallbackCopy(text, feedback);
-  }
-}
-function fallbackCopy(text, feedback) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast(feedback); } catch (e) {}
-  document.body.removeChild(ta);
-}
-
-function formatMinutes(total) {
-  if (total <= 0) return '0 min';
-  const h = Math.floor(total / 60);
-  const m = total % 60;
-  if (h === 0) return `~${m} min`;
-  if (m === 0) return `~${h}h`;
-  return `~${h}h ${m}min`;
-}
-
-function renderUniverse(key) {
-  activeUniverse = key;
-  const data = UNIVERSES[key];
-  if (!data) return;
-
-  document.querySelectorAll('.protocol-tab').forEach((btn) => {
-    const active = btn.dataset.universe === key;
-    btn.classList.toggle('is-active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
-
-  const mediaWrap = document.getElementById('protocol-showcase-media');
-  const sourceEl = document.getElementById('protocol-source');
-  const imgEl = document.getElementById('protocol-img');
-  const badgeEl = document.getElementById('protocol-badge');
-  const titleEl = document.getElementById('protocol-title');
-  const descEl = document.getElementById('protocol-desc');
-  const cardsEl = document.getElementById('protocol-cards');
-
-  mediaWrap.classList.add('is-swapping');
-  setTimeout(() => {
-    sourceEl.srcset = data.imgWebp;
-    imgEl.src = data.imgJpg;
-    imgEl.alt = data.alt;
-    badgeEl.textContent = data.tag;
-    mediaWrap.classList.remove('is-swapping');
-  }, 140);
-
-  titleEl.textContent = data.title;
-  descEl.textContent = data.desc;
-
-  cardsEl.innerHTML = data.items.map((item) => {
-    const added = selectedRitual.has(item.id);
-    return `
-      <article class="proc-card">
-        <div class="proc-card-top">
-          <h4>${item.name}</h4>
-          <span class="proc-price-pill">${item.priceLabel}</span>
-        </div>
-        <p>${item.short}</p>
-        <div class="proc-card-footer">
-          <span class="proc-meta">${item.mins} min · ${item.freq}</span>
-          <div class="proc-actions">
-            <button type="button" class="proc-detail-btn" data-open-proc="${item.id}">Ver detalhes</button>
-            <button type="button" class="proc-add-btn ${added ? 'is-added' : ''}" data-toggle-ritual="${item.id}">
-              ${added ? 'No ritual ✓' : '+ Ritual'}
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
-}
-
-function openProcedureModal(id) {
-  const item = ALL_ITEMS.find((p) => p.id === id);
-  if (!item) return;
-
-  document.getElementById('pm-source').srcset = item.imgWebp;
-  document.getElementById('pm-img').src = item.imgJpg;
-  document.getElementById('pm-img').alt = item.name;
-  document.getElementById('pm-eyebrow').textContent = item.universeTag;
-  document.getElementById('pm-title').textContent = item.name;
-  document.getElementById('pm-price').textContent = item.priceLabel;
-  document.getElementById('pm-duration').textContent = `${item.mins} minutos`;
-  document.getElementById('pm-freq').textContent = item.freq;
-  document.getElementById('pm-short').textContent = item.short;
-  document.getElementById('pm-steps').innerHTML = item.steps.map((s) => `<li>${s}</li>`).join('');
-  document.getElementById('pm-aftercare').textContent = `Cuidado pós-sessão: ${item.aftercare}`;
-
-  const addBtn = document.getElementById('pm-add-btn');
-  const syncAddLabel = () => {
-    const isAdded = selectedRitual.has(item.id);
-    addBtn.textContent = isAdded ? 'Já está no seu Ritual ✓' : '+ Adicionar ao meu Ritual';
-  };
-  syncAddLabel();
-  addBtn.onclick = () => {
-    if (selectedRitual.has(item.id)) {
-      selectedRitual.delete(item.id);
-      showToast(`${item.name} removido do ritual.`);
-    } else {
-      selectedRitual.add(item.id);
-      showToast(`${item.name} adicionado ao seu ritual!`);
+    // DEPILAÇÃO (3)
+    {
+      id: 'laser-axilas-virilha',
+      cat: 'depilacao',
+      catLabel: 'Depilação a Laser',
+      title: 'Laser LED · Axilas + Virilha',
+      short: 'Ponteira ultra-resfriada para conforto superior e pele lisa e uniforme.',
+      desc: 'Tecnologia de laser LED com resfriamento contínuo que protege a epiderme, reduz foliculite e clareia gradualmente o aspecto sombreado da região.',
+      price: 210,
+      duration: 35,
+      freq: 'A cada 30–40 dias',
+      ideal: 'Todos os fototipos',
+      img: 'assets/img/protocolo-depilacao.webp',
+      fallback: 'assets/img/protocolo-depilacao.jpg',
+      steps: [
+        'Avaliação do fototipo e regulagem personalizada',
+        'Aplicação de gel condutor refrigerado',
+        'Disparos rápidos com ponteira fria confortável',
+        'Loção calmante pós-laser com pantenol'
+      ],
+      care: 'Usar roupas leves no dia, evitar sol direto por 7 dias e manter a pele hidratada.'
+    },
+    {
+      id: 'laser-pernas-completas',
+      cat: 'depilacao',
+      catLabel: 'Depilação a Laser',
+      title: 'Laser LED · Pernas Completas',
+      short: 'Sessão ágil em varredura contínua para liberdade duradoura.',
+      desc: 'Cobertura uniforme da coxa ao tornozelo com tecnologia segura para peles brasileiras, eliminando pelos encravados e irritações de lâmina.',
+      price: 290,
+      duration: 45,
+      freq: 'A cada 35–45 dias',
+      ideal: 'Pele macia sem foliculite',
+      img: 'assets/img/protocolo-depilacao.webp',
+      fallback: 'assets/img/protocolo-depilacao.jpg',
+      steps: [
+        'Mapeamento das áreas e demarcação segura',
+        'Gel refrigerado de proteção térmica',
+        'Aplicação em modo deslizante de alta velocidade',
+        'Hidratação calmante de encerramento'
+      ],
+      care: 'Raspar com lâmina 24h antes da sessão; não usar cera ou pinça entre sessões.'
+    },
+    {
+      id: 'laser-rosto-buco',
+      cat: 'depilacao',
+      catLabel: 'Depilação a Laser',
+      title: 'Laser LED · Buço & Contorno Facial',
+      short: 'Precisão delicada para pelos faciais sem manchas ou agressão.',
+      desc: 'Protocolo delicado desenvolvido para a pele fina do rosto, com energia calibrada para conforto e prevenção de manchas pós-inflamatórias.',
+      price: 110,
+      duration: 20,
+      freq: 'A cada 30 dias',
+      ideal: 'Buço, queixo e costeletas',
+      img: 'assets/img/hero-capa.webp',
+      fallback: 'assets/img/hero-capa.jpg',
+      steps: [
+        'Higienização e proteção ocular certificada',
+        'Ajuste fino de energia para pele facial',
+        'Aplicação rápida e confortável com resfriamento',
+        'Finalização com creme calmante + FPS 50'
+      ],
+      care: 'Protetor solar diário obrigatório e evitar ácidos clareadores por 3 dias.'
     }
-    syncAddLabel();
-    renderUniverse(activeUniverse);
-    renderRitualChips();
-    updateRitualSummary();
+  ];
+
+  const STUDIO_GALLERY = [
+    { img: 'assets/img/hero-capa.webp', fallback: 'assets/img/hero-capa.jpg', caption: 'Protocolo Facial Glow · Iluminação natural e ativos concentrados' },
+    { img: 'assets/img/ambiente-spa.webp', fallback: 'assets/img/ambiente-spa.jpg', caption: 'Sala privativa com iluminação acolhedora e aromaterapia' },
+    { img: 'assets/img/ritual-skincare.webp', fallback: 'assets/img/ritual-skincare.jpg', caption: 'Curadoria de séruns botânicos e quartzo rosa' },
+    { img: 'assets/img/protocolo-massagem.webp', fallback: 'assets/img/protocolo-massagem.jpg', caption: 'Drenagem linfática e massagens autorais em maca aquecida' },
+    { img: 'assets/img/protocolo-cilios.webp', fallback: 'assets/img/protocolo-cilios.jpg', caption: 'Lash lifting, brow lamination e visagismo do olhar' },
+    { img: 'assets/img/protocolo-depilacao.webp', fallback: 'assets/img/protocolo-depilacao.jpg', caption: 'Depilação a laser com ponteira resfriada para máximo conforto' }
+  ];
+
+  const state = {
+    activeCat: 'facial',
+    ritualIds: new Set(),
+    currentModalProcId: null,
+    lightboxIndex: 0
   };
 
-  const waMsg = `Olá! Vi os detalhes de *${item.name}* (${item.priceLabel}) no site do Ateliê Sândalo e gostaria de consultar horários disponíveis.`;
-  document.getElementById('pm-wa-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+  const formatBRL = (val) => `R$ ${val.toLocaleString('pt-BR')}`;
 
-  const modal = document.getElementById('procedure-modal');
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeAllModals() {
-  ['procedure-modal', 'lightbox-modal', 'legal-modal'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.classList.remove('is-open');
-      el.setAttribute('aria-hidden', 'true');
-    }
-  });
-  document.body.style.overflow = '';
-}
-
-function openLightbox(index) {
-  activeLightboxIdx = (index + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
-  const photo = GALLERY_PHOTOS[activeLightboxIdx];
-  document.getElementById('lb-source').srcset = photo.webp;
-  document.getElementById('lb-img').src = photo.jpg;
-  document.getElementById('lb-img').alt = photo.title;
-  document.getElementById('lb-title').textContent = photo.title;
-  document.getElementById('lb-sub').textContent = `${photo.sub} · ${activeLightboxIdx + 1} de ${GALLERY_PHOTOS.length}`;
-
-  const modal = document.getElementById('lightbox-modal');
-  modal.classList.add('is-open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-
-function renderRitualChips() {
-  const wrap = document.getElementById('ritual-chips');
-  if (!wrap) return;
-  wrap.innerHTML = ALL_ITEMS.slice(0, 9).map((item) => {
-    const active = selectedRitual.has(item.id);
-    return `
-      <button type="button" class="ritual-chip ${active ? 'is-selected' : ''}" data-ritual-id="${item.id}" aria-pressed="${active}">
-        <span>${item.name}</span>
-        <small>${item.mins}m</small>
-      </button>
-    `;
-  }).join('');
-}
-
-function updateRitualSummary() {
-  const chosen = ALL_ITEMS.filter((item) => selectedRitual.has(item.id));
-  const totalMins = chosen.reduce((acc, i) => acc + i.mins, 0);
-  const totalPrice = chosen.reduce((acc, i) => acc + i.price, 0);
-  const shift = document.getElementById('ritual-shift').value;
-  const name = document.getElementById('ritual-name').value.trim();
-
-  document.getElementById('ritual-duration').textContent = chosen.length ? formatMinutes(totalMins) : 'Escolha 1+';
-  document.getElementById('ritual-estimate').textContent = chosen.length ? `Estimativa: R$ ${totalPrice}` : 'Sob consulta';
-
-  const greeting = name ? `Olá! Meu nome é ${name}.` : 'Olá!';
-  const listText = chosen.length
-    ? chosen.map((c) => `• ${c.name} (${c.mins} min)`).join('\n')
-    : '• Gostaria de uma avaliação personalizada';
-
-  const msg = `${greeting} Montei meu ritual no site do Ateliê Sândalo e gostaria de consultar horários:\n${listText}\n• Turno preferido: ${shift}`;
-
-  document.getElementById('ritual-preview').textContent = msg;
-  document.getElementById('ritual-wa-btn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-  return msg;
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const preloader = document.getElementById('preloader');
-  if (preloader) setTimeout(() => preloader.classList.add('is-done'), 460);
-
+  /* ========================================================================
+     1. FLOATING MORPHING HEADER + EDITORIAL MENU
+     ======================================================================== */
   const header = document.getElementById('site-header');
-  const progress = document.getElementById('scroll-progress');
-  const onScroll = () => {
-    const y = window.scrollY || 0;
-    header.classList.toggle('is-scrolled', y > 24);
-    const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    progress.style.transform = `scaleX(${Math.min(1, y / maxS)})`;
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  const menuOverlay = document.getElementById('editorial-menu');
+  const menuOpenBtn = document.getElementById('menu-open-btn');
+  const menuCloseBtn = document.getElementById('menu-close-btn');
 
-  // Reveal observer
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          obs.unobserve(e.target);
+  const onScrollHeader = () => {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 48);
+  };
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
+  onScrollHeader();
+
+  const toggleMenu = (open) => {
+    if (!menuOverlay) return;
+    menuOverlay.classList.toggle('is-open', open);
+    menuOverlay.setAttribute('aria-hidden', String(!open));
+    menuOpenBtn?.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('modal-open', open);
+  };
+
+  menuOpenBtn?.addEventListener('click', () => toggleMenu(true));
+  menuCloseBtn?.addEventListener('click', () => toggleMenu(false));
+  menuOverlay?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+
+  /* ========================================================================
+     2. HERO STORY COVER AUTO-CYCLE + MANUAL TAP
+     ======================================================================== */
+  const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+  const storyBars = Array.from(document.querySelectorAll('.story-bar'));
+  let heroIdx = 0;
+  let heroTimer = null;
+
+  const setHeroSlide = (index) => {
+    heroIdx = (index + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((s, i) => s.classList.toggle('is-active', i === heroIdx));
+    storyBars.forEach((b, i) => {
+      b.classList.remove('is-active');
+      if (i === heroIdx) {
+        void b.offsetWidth; // restart progress animation
+        b.classList.add('is-active');
+      }
+    });
+  };
+
+  const startHeroCycle = () => {
+    clearInterval(heroTimer);
+    heroTimer = setInterval(() => setHeroSlide(heroIdx + 1), 6000);
+  };
+
+  storyBars.forEach((bar) => {
+    bar.addEventListener('click', () => {
+      setHeroSlide(Number(bar.dataset.story || 0));
+      startHeroCycle();
+    });
+  });
+  startHeroCycle();
+
+  /* ========================================================================
+     3. SMOOTH AUTO-GLIDING + FINGER/MOUSE DRAGGABLE INFINITE CAROUSEL FACTORY
+     ======================================================================== */
+  function createGlideCarousel({ viewport, track, speed = 0.45, direction = -1, onCardTap }) {
+    if (!viewport || !track) return null;
+    let offset = 0;
+    let halfWidth = 0;
+    let isPointerDown = false;
+    let startX = 0;
+    let startOffset = 0;
+    let dragDistance = 0;
+    let velocity = 0;
+    let lastX = 0;
+    let isHovered = false;
+    let rafId = null;
+
+    const measure = () => {
+      halfWidth = track.scrollWidth / 2;
+    };
+
+    const wrapOffset = () => {
+      if (halfWidth <= 0) return;
+      while (offset <= -halfWidth) offset += halfWidth;
+      while (offset > 0) offset -= halfWidth;
+    };
+
+    const tick = () => {
+      if (!isPointerDown) {
+        if (Math.abs(velocity) > 0.1) {
+          offset += velocity;
+          velocity *= 0.94;
+        } else if (!isHovered) {
+          offset += speed * direction;
         }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach((el) => obs.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
+        wrapOffset();
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    viewport.addEventListener('pointerdown', (e) => {
+      isPointerDown = true;
+      startX = e.clientX;
+      lastX = e.clientX;
+      startOffset = offset;
+      dragDistance = 0;
+      velocity = 0;
+      viewport.classList.add('is-dragging');
+      viewport.setPointerCapture?.(e.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (!isPointerDown) return;
+      const dx = e.clientX - startX;
+      dragDistance = Math.max(dragDistance, Math.abs(dx));
+      velocity = (e.clientX - lastX) * 0.85;
+      lastX = e.clientX;
+      offset = startOffset + dx;
+      wrapOffset();
+      track.style.transform = `translate3d(${offset}px, 0, 0)`;
+    });
+
+    const endDrag = (e) => {
+      if (!isPointerDown) return;
+      isPointerDown = false;
+      viewport.classList.remove('is-dragging');
+      if (dragDistance < 8 && onCardTap) {
+        const card = e.target.closest('[data-tap-id]');
+        if (card) onCardTap(card.dataset.tapId);
+      }
+    };
+
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('mouseenter', () => { isHovered = true; });
+    viewport.addEventListener('mouseleave', () => { isHovered = false; });
+
+    window.addEventListener('resize', measure);
+    measure();
+    // Start slightly shifted if drifting right so it never shows empty left edge
+    if (direction > 0 && halfWidth > 0) offset = -halfWidth / 2;
+    rafId = requestAnimationFrame(tick);
+
+    return {
+      nudge(delta) {
+        velocity = delta;
+      },
+      destroy() {
+        cancelAnimationFrame(rafId);
+      }
+    };
   }
 
-  // Full-Screen Editorial Menu
-  const fsMenu = document.getElementById('fullscreen-menu');
-  const openMenuBtn = document.getElementById('mobile-menu-btn');
-  const closeMenuBtn = document.getElementById('fs-close-btn');
-  const setMenu = (open) => {
-    fsMenu.classList.toggle('is-open', open);
-    openMenuBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-  openMenuBtn.addEventListener('click', () => setMenu(true));
-  closeMenuBtn.addEventListener('click', () => setMenu(false));
-  document.querySelectorAll('.fs-menu-link, .fs-menu-cta').forEach((el) => el.addEventListener('click', () => setMenu(false)));
+  // Populate Signature Showcase Carousel (doubled for seamless infinite loop)
+  const vitrineTrack = document.getElementById('vitrine-track');
+  const vitrineViewport = document.getElementById('vitrine-viewport');
+  const featuredList = [
+    PROCEDURES[0], PROCEDURES[1], PROCEDURES[3],
+    PROCEDURES[4], PROCEDURES[6], PROCEDURES[7],
+    PROCEDURES[9], PROCEDURES[2]
+  ];
 
-  // Hero Quick-Intent Buttons
-  document.querySelectorAll('[data-jump-universe]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.jumpUniverse;
-      renderUniverse(target);
-      document.getElementById('protocolos').scrollIntoView({ behavior: 'smooth' });
+  const renderVitrineCard = (p) => `
+    <article class="glide-card" data-tap-id="${p.id}" role="button" tabindex="0" aria-label="Ver detalhes de ${p.title}">
+      <picture>
+        <source srcset="${p.img}" type="image/webp" />
+        <img src="${p.fallback}" alt="${p.title}" loading="lazy" />
+      </picture>
+      <div class="glide-card-overlay">
+        <div class="glide-top-row">
+          <span class="pill-champagne">${p.catLabel}</span>
+          <span class="pill-dark">${p.duration} min · ${formatBRL(p.price)}</span>
+        </div>
+        <div class="glide-bottom">
+          <h3>${p.title}</h3>
+          <p>${p.short}</p>
+          <span class="glide-cta">Abrir guia completo &rarr;</span>
+        </div>
+      </div>
+    </article>
+  `;
+
+  if (vitrineTrack) {
+    const html = featuredList.map(renderVitrineCard).join('');
+    vitrineTrack.innerHTML = html + html;
+  }
+
+  const vitrineCarousel = createGlideCarousel({
+    viewport: vitrineViewport,
+    track: vitrineTrack,
+    speed: 0.42,
+    direction: -1,
+    onCardTap: (id) => openProcedureModal(id)
+  });
+
+  document.getElementById('vitrine-prev')?.addEventListener('click', () => vitrineCarousel?.nudge(18));
+  document.getElementById('vitrine-next')?.addEventListener('click', () => vitrineCarousel?.nudge(-18));
+
+  // Populate Studio Filmstrip Carousel (drifts gently in opposite direction!)
+  const filmstripTrack = document.getElementById('filmstrip-track');
+  const filmstripViewport = document.getElementById('filmstrip-viewport');
+
+  if (filmstripTrack) {
+    const filmHtml = STUDIO_GALLERY.map((item, idx) => `
+      <figure class="film-card" data-tap-id="${idx}" role="button" tabindex="0" aria-label="Ampliar foto: ${item.caption}">
+        <picture>
+          <source srcset="${item.img}" type="image/webp" />
+          <img src="${item.fallback}" alt="${item.caption}" loading="lazy" />
+        </picture>
+        <figcaption class="film-caption">${item.caption}</figcaption>
+      </figure>
+    `).join('');
+    filmstripTrack.innerHTML = filmHtml + filmHtml;
+  }
+
+  createGlideCarousel({
+    viewport: filmstripViewport,
+    track: filmstripTrack,
+    speed: 0.34,
+    direction: 1,
+    onCardTap: (idxStr) => openLightbox(Number(idxStr))
+  });
+
+  /* ========================================================================
+     4. FILTERABLE 12-PROTOCOL CATALOG
+     ======================================================================== */
+  const catalogGrid = document.getElementById('catalog-grid');
+  const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+
+  function renderCatalog() {
+    if (!catalogGrid) return;
+    const list = PROCEDURES.filter((p) => p.cat === state.activeCat);
+    catalogGrid.innerHTML = list.map((p) => {
+      const added = state.ritualIds.has(p.id);
+      return `
+        <article class="proc-card">
+          <div class="proc-card-media">
+            <picture>
+              <source srcset="${p.img}" type="image/webp" />
+              <img src="${p.fallback}" alt="${p.title}" loading="lazy" />
+            </picture>
+            <span class="proc-price-tag">${p.duration} min · ${formatBRL(p.price)}</span>
+          </div>
+          <div class="proc-card-body">
+            <span class="proc-meta-line">${p.catLabel}</span>
+            <h3>${p.title}</h3>
+            <p>${p.short}</p>
+            <div class="proc-card-actions">
+              <button type="button" class="btn-card-detail" data-open-proc="${p.id}">Ver detalhes</button>
+              <button type="button" class="btn-card-add ${added ? 'is-added' : ''}" data-toggle-ritual="${p.id}">
+                ${added ? '✓ No Ritual' : '+ Ritual'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  const selectCategory = (cat) => {
+    state.activeCat = cat;
+    filterPills.forEach((btn) => {
+      const active = btn.dataset.cat === cat;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    renderCatalog();
+  };
+
+  filterPills.forEach((btn) => {
+    btn.addEventListener('click', () => selectCategory(btn.dataset.cat));
+  });
+
+  document.querySelectorAll('[data-jump-cat]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const cat = el.dataset.jumpCat;
+      if (cat) selectCategory(cat);
     });
   });
 
-  // Protocolos & Modal de Procedimento
-  renderUniverse('facial');
-  document.getElementById('protocol-tabs').addEventListener('click', (e) => {
-    const btn = e.target.closest('.protocol-tab');
-    if (btn) renderUniverse(btn.dataset.universe);
-  });
-
-  document.getElementById('protocol-cards').addEventListener('click', (e) => {
-    const detailBtn = e.target.closest('[data-open-proc]');
-    if (detailBtn) {
-      openProcedureModal(detailBtn.dataset.openProc);
+  catalogGrid?.addEventListener('click', (e) => {
+    const openBtn = e.target.closest('[data-open-proc]');
+    if (openBtn) {
+      openProcedureModal(openBtn.dataset.openProc);
       return;
     }
-    const toggleBtn = e.target.closest('[data-toggle-ritual]');
-    if (toggleBtn) {
-      const id = toggleBtn.dataset.toggleRitual;
-      if (selectedRitual.has(id)) {
-        selectedRitual.delete(id);
-        showToast('Removido do seu ritual.');
-      } else {
-        selectedRitual.add(id);
-        showToast('Adicionado ao seu ritual!');
-      }
-      renderUniverse(activeUniverse);
-      renderRitualChips();
-      updateRitualSummary();
+    const addBtn = e.target.closest('[data-toggle-ritual]');
+    if (addBtn) {
+      toggleRitualItem(addBtn.dataset.toggleRitual);
     }
   });
 
-  // Before/After Slider
-  const baCard = document.getElementById('ba-card');
-  const baRange = document.getElementById('ba-range');
-  if (baCard && baRange) {
-    const syncBa = () => baCard.style.setProperty('--ba-pos', `${baRange.value}%`);
-    baRange.addEventListener('input', syncBa);
-    baRange.addEventListener('change', syncBa);
-    syncBa();
+  /* ========================================================================
+     5. MODALS HELPERS & PROCEDURE BOTTOM-SHEET MODAL
+     ======================================================================== */
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('is-open');
+    el.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
   }
 
-  // Bento Gallery Lightbox
-  document.querySelectorAll('[data-lightbox-idx]').forEach((card) => {
-    card.addEventListener('click', () => openLightbox(Number(card.dataset.lightboxIdx)));
-  });
-  document.getElementById('lb-prev').addEventListener('click', () => openLightbox(activeLightboxIdx - 1));
-  document.getElementById('lb-next').addEventListener('click', () => openLightbox(activeLightboxIdx + 1));
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('is-open');
+    el.setAttribute('aria-hidden', 'true');
+    const anyOpen = document.querySelector('.modal-backdrop.is-open, .editorial-menu.is-open');
+    if (!anyOpen) document.body.classList.remove('modal-open');
+  }
 
-  // Configurador de Ritual
-  renderRitualChips();
-  updateRitualSummary();
-  document.getElementById('ritual-chips').addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-ritual-id]');
-    if (!chip) return;
-    const id = chip.dataset.ritualId;
-    if (selectedRitual.has(id)) selectedRitual.delete(id);
-    else selectedRitual.add(id);
-    renderRitualChips();
-    renderUniverse(activeUniverse);
-    updateRitualSummary();
-  });
-  document.getElementById('ritual-shift').addEventListener('change', updateRitualSummary);
-  document.getElementById('ritual-name').addEventListener('input', updateRitualSummary);
-  document.getElementById('ritual-copy-btn').addEventListener('click', () => {
-    copyText(updateRitualSummary(), 'Mensagem do ritual copiada!');
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
   });
 
-  // FAQ
-  document.getElementById('faq-list').addEventListener('click', (e) => {
-    const trigger = e.target.closest('.faq-trigger');
-    if (!trigger) return;
-    const item = trigger.closest('.faq-item');
-    const wasOpen = item.classList.contains('is-open');
-    document.querySelectorAll('.faq-item').forEach((el) => {
-      el.classList.remove('is-open');
-      el.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-    });
-    if (!wasOpen) {
-      item.classList.add('is-open');
-      trigger.setAttribute('aria-expanded', 'true');
-    }
-  });
-
-  // Copiar Endereço
-  document.getElementById('copy-address-btn').addEventListener('click', () => {
-    copyText(ADDRESS_TEXT, 'Endereço copiado!');
-  });
-
-  // Modais Legal (LGPD / Agendamento)
-  const legalModal = document.getElementById('legal-modal');
-  document.getElementById('open-lgpd-btn').addEventListener('click', () => {
-    document.getElementById('legal-title').textContent = 'Política de Privacidade (LGPD)';
-    document.getElementById('legal-body').textContent =
-      'Em conformidade com a Lei nº 13.709/2018 (LGPD), o Ateliê Sândalo Estética & Bem-Estar Ltda. (CNPJ 48.621.904/0001-32) não armazena dados pessoais em servidores externos através deste site. As informações preenchidas no configurador de ritual são utilizadas exclusivamente para gerar sua mensagem de atendimento via WhatsApp.';
-    legalModal.classList.add('is-open');
-    legalModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  });
-  document.getElementById('open-policy-btn').addEventListener('click', () => {
-    document.getElementById('legal-title').textContent = 'Política de Agendamento e Reagendamento';
-    document.getElementById('legal-body').textContent =
-      'Todos os atendimentos são realizados com hora marcada e cabine exclusiva. Pedimos a gentileza de avisar com no mínimo 12 horas de antecedência em caso de necessidade de reagendamento, permitindo que possamos oferecer o horário a outra cliente.';
-    legalModal.classList.add('is-open');
-    legalModal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  });
-
-  // Fechar modais (botão X, clique fora e tecla Escape)
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => btn.addEventListener('click', closeAllModals));
   document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
     backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeAllModals();
+      if (e.target === backdrop) closeModal(backdrop.id);
     });
   });
-  document.addEventListener('keydown', (e) => {
+
+  window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeAllModals();
-      if (fsMenu.classList.contains('is-open')) setMenu(false);
+      toggleMenu(false);
+      ['procedure-modal', 'ritual-modal', 'lightbox-modal', 'legal-modal'].forEach(closeModal);
     }
-    if (document.getElementById('lightbox-modal').classList.contains('is-open')) {
-      if (e.key === 'ArrowRight') openLightbox(activeLightboxIdx + 1);
-      if (e.key === 'ArrowLeft') openLightbox(activeLightboxIdx - 1);
+    if (document.getElementById('lightbox-modal')?.classList.contains('is-open')) {
+      if (e.key === 'ArrowRight') showLightboxSlide(state.lightboxIndex + 1);
+      if (e.key === 'ArrowLeft') showLightboxSlide(state.lightboxIndex - 1);
     }
   });
-});
+
+  const procToggleRitualBtn = document.getElementById('proc-modal-toggle-ritual');
+
+  function openProcedureModal(id) {
+    const proc = PROCEDURES.find((p) => p.id === id);
+    if (!proc) return;
+    state.currentModalProcId = id;
+
+    document.getElementById('proc-modal-img').src = proc.fallback;
+    document.getElementById('proc-modal-img').alt = proc.title;
+    document.getElementById('proc-modal-cat').textContent = proc.catLabel;
+    document.getElementById('proc-modal-price').textContent = formatBRL(proc.price);
+    document.getElementById('proc-modal-title').textContent = proc.title;
+    document.getElementById('proc-modal-desc').textContent = proc.desc;
+    document.getElementById('proc-modal-duration').textContent = `${proc.duration} min`;
+    document.getElementById('proc-modal-freq').textContent = proc.freq;
+    document.getElementById('proc-modal-ideal').textContent = proc.ideal;
+    document.getElementById('proc-modal-care').textContent = proc.care;
+
+    document.getElementById('proc-modal-steps').innerHTML = proc.steps.map((step, i) => `
+      <div class="step-mini-card">
+        <span>0${i + 1}</span>
+        <p>${step}</p>
+      </div>
+    `).join('');
+
+    const waText = encodeURIComponent(`Olá! Gostaria de agendar o protocolo *${proc.title}* (${proc.duration} min · ${formatBRL(proc.price)}) no Ateliê Sândalo.`);
+    document.getElementById('proc-modal-wa').href = `https://wa.me/${WA_NUMBER}?text=${waText}`;
+
+    syncModalRitualButton();
+    openModal('procedure-modal');
+  }
+
+  function syncModalRitualButton() {
+    if (!procToggleRitualBtn || !state.currentModalProcId) return;
+    const added = state.ritualIds.has(state.currentModalProcId);
+    procToggleRitualBtn.textContent = added ? '✓ Adicionado ao Meu Ritual (remover)' : '+ Adicionar ao Meu Ritual';
+  }
+
+  procToggleRitualBtn?.addEventListener('click', () => {
+    if (state.currentModalProcId) {
+      toggleRitualItem(state.currentModalProcId);
+      syncModalRitualButton();
+    }
+  });
+
+  /* ========================================================================
+     6. MEU RITUAL CONCIERGE DRAWER
+     ======================================================================== */
+  function toggleRitualItem(id) {
+    if (state.ritualIds.has(id)) {
+      state.ritualIds.delete(id);
+    } else {
+      state.ritualIds.add(id);
+    }
+    syncRitualUI();
+    renderCatalog();
+  }
+
+  function syncRitualUI() {
+    const items = Array.from(state.ritualIds)
+      .map((id) => PROCEDURES.find((p) => p.id === id))
+      .filter(Boolean);
+
+    const count = items.length;
+    const totalMin = items.reduce((sum, p) => sum + p.duration, 0);
+    const totalPrice = items.reduce((sum, p) => sum + p.price, 0);
+
+    document.getElementById('header-ritual-count').textContent = String(count);
+    document.getElementById('banner-ritual-count').textContent = String(count);
+
+    const dock = document.getElementById('floating-ritual-dock');
+    if (dock) {
+      dock.hidden = count === 0;
+      document.getElementById('dock-count').textContent = String(count);
+      document.getElementById('dock-summary').textContent = `${totalMin} min · ${formatBRL(totalPrice)}`;
+    }
+
+    const listEl = document.getElementById('ritual-items-list');
+    const totalsEl = document.getElementById('ritual-totals');
+    const previewBox = document.getElementById('ritual-preview-box');
+    const copyBtn = document.getElementById('ritual-copy-btn');
+    const sendBtn = document.getElementById('ritual-send-wa');
+
+    if (count === 0) {
+      listEl.innerHTML = `<p class="ritual-empty">Seu ritual ainda está vazio. Toque em <strong>+ Ritual</strong> em qualquer protocolo para combinar tratamentos e ver a estimativa completa.</p>`;
+      totalsEl.hidden = true;
+      previewBox.hidden = true;
+      copyBtn.hidden = true;
+      sendBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Olá! Gostaria de ajuda para montar um ritual personalizado no Ateliê Sândalo.')}`;
+      return;
+    }
+
+    listEl.innerHTML = items.map((p) => `
+      <div class="ritual-row">
+        <div>
+          <strong>${p.title}</strong>
+          <small>${p.duration} min · ${formatBRL(p.price)}</small>
+        </div>
+        <button type="button" class="ritual-remove-btn" data-remove-ritual="${p.id}" aria-label="Remover ${p.title}">&times;</button>
+      </div>
+    `).join('');
+
+    totalsEl.hidden = false;
+    previewBox.hidden = false;
+    copyBtn.hidden = false;
+
+    document.getElementById('ritual-total-time').textContent = `${totalMin} min`;
+    document.getElementById('ritual-total-price').textContent = formatBRL(totalPrice);
+
+    const names = items.map((p) => `• ${p.title} (${formatBRL(p.price)})`).join('\n');
+    const message = `Olá! Montei meu ritual no site do Ateliê Sândalo:\n${names}\nEstimativa: ${totalMin} min · ${formatBRL(totalPrice)}. Quais horários vocês têm disponíveis?`;
+    document.getElementById('ritual-msg-preview').value = message;
+    sendBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+  }
+
+  document.getElementById('ritual-items-list')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-remove-ritual]');
+    if (btn) toggleRitualItem(btn.dataset.removeRitual);
+  });
+
+  ['header-ritual-btn', 'open-ritual-banner-btn', 'floating-ritual-dock'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', () => openModal('ritual-modal'));
+  });
+
+  document.getElementById('ritual-copy-btn')?.addEventListener('click', async () => {
+    const text = document.getElementById('ritual-msg-preview')?.value;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById('ritual-copy-btn');
+      btn.textContent = '✓ Mensagem copiada';
+      setTimeout(() => { btn.textContent = 'Copiar texto'; }, 2000);
+    } catch (_) {}
+  });
+
+  /* ========================================================================
+     7. INTERACTIVE BEFORE & AFTER SLIDER
+     ======================================================================== */
+  const baStage = document.getElementById('ba-stage');
+  const baClip = document.getElementById('ba-before-clip');
+  const baDivider = document.getElementById('ba-divider');
+
+  if (baStage && baClip && baDivider) {
+    let draggingBA = false;
+    const updateBA = (clientX) => {
+      const rect = baStage.getBoundingClientRect();
+      const pct = Math.min(94, Math.max(6, ((clientX - rect.left) / rect.width) * 100));
+      baClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      baDivider.style.left = `${pct}%`;
+      baStage.setAttribute('aria-valuenow', String(Math.round(pct)));
+    };
+
+    baStage.addEventListener('pointerdown', (e) => {
+      draggingBA = true;
+      baStage.setPointerCapture?.(e.pointerId);
+      updateBA(e.clientX);
+    });
+    baStage.addEventListener('pointermove', (e) => {
+      if (draggingBA) updateBA(e.clientX);
+    });
+    const stopBA = () => { draggingBA = false; };
+    baStage.addEventListener('pointerup', stopBA);
+    baStage.addEventListener('pointercancel', stopBA);
+  }
+
+  /* ========================================================================
+     8. FULL-SCREEN SWIPEABLE LIGHTBOX & LEGAL MODAL
+     ======================================================================== */
+  function showLightboxSlide(idx) {
+    state.lightboxIndex = (idx + STUDIO_GALLERY.length) % STUDIO_GALLERY.length;
+    const item = STUDIO_GALLERY[state.lightboxIndex];
+    document.getElementById('lightbox-img').src = item.fallback;
+    document.getElementById('lightbox-img').alt = item.caption;
+    document.getElementById('lightbox-caption').textContent = item.caption;
+    document.getElementById('lightbox-counter').textContent = `${state.lightboxIndex + 1} / ${STUDIO_GALLERY.length}`;
+  }
+
+  function openLightbox(idx) {
+    showLightboxSlide(idx);
+    openModal('lightbox-modal');
+  }
+
+  document.getElementById('lb-prev')?.addEventListener('click', () => showLightboxSlide(state.lightboxIndex - 1));
+  document.getElementById('lb-next')?.addEventListener('click', () => showLightboxSlide(state.lightboxIndex + 1));
+
+  // Touch swipe inside Lightbox
+  const lbStage = document.getElementById('lightbox-stage');
+  let lbStartX = 0;
+  lbStage?.addEventListener('touchstart', (e) => { lbStartX = e.touches[0].clientX; }, { passive: true });
+  lbStage?.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - lbStartX;
+    if (Math.abs(dx) > 45) showLightboxSlide(state.lightboxIndex + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  document.getElementById('open-legal-btn')?.addEventListener('click', () => openModal('legal-modal'));
+
+  /* ========================================================================
+     9. CHOREOGRAPHED SCROLL REVEALS + SCROLL-DRIVEN GOLD TIMELINE
+     ======================================================================== */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  const timelineEl = document.getElementById('journey-timeline');
+  const timelineProg = document.getElementById('timeline-progress');
+  const updateTimeline = () => {
+    if (!timelineEl || !timelineProg) return;
+    const rect = timelineEl.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const pct = Math.min(1, Math.max(0.12, (vh * 0.72 - rect.top) / Math.max(rect.height, 1)));
+    timelineProg.style.transform = `scaleY(${pct})`;
+  };
+  window.addEventListener('scroll', updateTimeline, { passive: true });
+  updateTimeline();
+
+  // Initial render
+  renderCatalog();
+  syncRitualUI();
+})();
