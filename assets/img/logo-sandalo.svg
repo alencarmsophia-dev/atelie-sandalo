@@ -1,13 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo Ateliê Sândalo">
   <defs>
-    <linearGradient id="sandaloGold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EAD2A8"/>
-      <stop offset="100%" stop-color="#C69D63"/>
+    <linearGradient id="emBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142C26"/>
+      <stop offset="100%" stop-color="#0A1714"/>
+    </linearGradient>
+    <linearGradient id="goldL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE0BD"/>
+      <stop offset="100%" stop-color="#C8A267"/>
     </linearGradient>
   </defs>
-  <rect width="120" height="120" rx="28" fill="#161412"/>
-  <rect x="7" y="7" width="106" height="106" rx="22" fill="none" stroke="url(#sandaloGold)" stroke-width="1.3" opacity="0.7"/>
-  <path d="M27 76 L45 36 L63 76 M34 62 H56" fill="none" stroke="url(#sandaloGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M90 42 C84 36, 70 37, 69 47 C68 57, 92 56, 91 67 C90 77, 74 78, 67 72" fill="none" stroke="url(#sandaloGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M30 88 Q60 98 90 88" fill="none" stroke="#C48F7B" stroke-width="2" stroke-linecap="round"/>
+  <rect width="120" height="120" rx="28" fill="url(#emBg)"/>
+  <rect x="7" y="7" width="106" height="106" rx="22" fill="none" stroke="url(#goldL)" stroke-width="1.4" opacity="0.8"/>
+  <path d="M26 76 L44 35 L62 76 M33 62 H55" fill="none" stroke="url(#goldL)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 41 C84 35, 70 36, 69 46 C68 56, 92 55, 91 66 C90 76, 74 77, 67 71" fill="none" stroke="url(#goldL)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M29 89 Q60 100 91 89" fill="none" stroke="#E4B4A8" stroke-width="2.2" stroke-linecap="round"/>
 </svg>

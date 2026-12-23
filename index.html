@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ateliê Sândalo — Estética Avançada, Massagens &amp; Cílios | Imperatriz – MA</title>
-  <meta name="description" content="Ateliê Sândalo em Imperatriz – MA. Cuidados faciais, massagens relaxantes, drenagem linfática, extensão de cílios, brow lamination e depilação a laser." />
+  <title>Ateliê Sândalo — Estética Avançada, Massagens, Cílios &amp; Depilação | Imperatriz – MA</title>
+  <meta name="description" content="Ateliê Sândalo em Imperatriz – MA. Estética facial, massagens terapêuticas, drenagem linfática, cílios, brow lamination e depilação a laser em cabines privativas." />
   <link rel="icon" type="image/svg+xml" href="assets/img/logo-sandalo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,12 +14,12 @@
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Preloader sutil do Monograma AS -->
+  <!-- Preloader Monograma AS -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <svg class="preloader-svg" viewBox="0 0 120 120" fill="none">
-      <rect x="7" y="7" width="106" height="106" rx="22" stroke="rgba(216, 185, 139, 0.28)" stroke-width="1.2" />
-      <path class="preloader-path" pathLength="1" d="M27 76 L45 36 L63 76 M34 62 H56 M90 42 C84 36, 70 37, 69 47 C68 57, 92 56, 91 67 C90 77, 74 78, 67 72" stroke="#D8B98B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-      <path class="preloader-arc" pathLength="1" d="M30 88 Q60 98 90 88" stroke="#C48F7B" stroke-width="2" stroke-linecap="round" />
+      <rect x="7" y="7" width="106" height="106" rx="22" stroke="rgba(222, 193, 146, 0.30)" stroke-width="1.3" />
+      <path class="preloader-path" pathLength="1" d="M26 76 L44 35 L62 76 M33 62 H55 M90 41 C84 35, 70 36, 69 46 C68 56, 92 55, 91 66 C90 76, 74 77, 67 71" stroke="#DEC192" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <path class="preloader-arc" pathLength="1" d="M29 89 Q60 100 91 89" stroke="#E5B5A8" stroke-width="2.1" stroke-linecap="round" />
     </svg>
   </div>
 
@@ -35,122 +35,169 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#essencia" class="nav-link">A Clínica</a>
         <a href="#protocolos" class="nav-link">Protocolos</a>
-        <a href="#espaco" class="nav-link">O Espaço</a>
+        <a href="#resultados" class="nav-link">Resultados</a>
         <a href="#ritual" class="nav-link">Monte seu Ritual</a>
-        <a href="#duvidas" class="nav-link">Dúvidas</a>
         <a href="#contato" class="nav-link">Contato</a>
       </nav>
 
       <div class="header-actions">
         <a href="#ritual" class="btn btn-gold btn-sm header-cta">Agendar Sessão</a>
-        <button type="button" class="menu-btn" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span></span>
-          <span></span>
+        <button type="button" class="menu-pill" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="fullscreen-menu">
+          <span>Menu</span>
+          <span class="menu-pill-lines" aria-hidden="true"><span></span><span></span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Menu Mobile Minimalista -->
-  <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop"></div>
-  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu de navegação">
-    <div>
-      <div class="drawer-top">
+  <!-- Menu Editorial em Tela Cheia -->
+  <div class="fullscreen-menu" id="fullscreen-menu" aria-label="Menu de navegação">
+    <div class="fs-menu-top">
+      <div class="brand">
+        <img src="assets/img/logo-sandalo.svg" alt="Logo Ateliê Sândalo" class="brand-logo" style="width:34px;height:34px;" />
         <span class="brand-name">Ateliê Sândalo</span>
-        <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Fechar menu">×</button>
       </div>
-      <nav class="drawer-nav">
-        <a href="#protocolos" class="drawer-link">Protocolos <span>→</span></a>
-        <a href="#espaco" class="drawer-link">O Espaço <span>→</span></a>
-        <a href="#ritual" class="drawer-link">Monte seu Ritual <span>→</span></a>
-        <a href="#duvidas" class="drawer-link">Dúvidas <span>→</span></a>
-        <a href="#contato" class="drawer-link">Contato <span>→</span></a>
-      </nav>
+      <button type="button" class="fs-close-btn" id="fs-close-btn" aria-label="Fechar menu">×</button>
     </div>
-    <div class="drawer-footer">
-      <a href="https://wa.me/5599984731371?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Ateli%C3%AA%20S%C3%A2ndalo." target="_blank" rel="noopener noreferrer" class="btn btn-gold drawer-cta">
-        Falar no WhatsApp
+
+    <nav class="fs-menu-links">
+      <a href="#essencia" class="fs-menu-link">A Clínica <span>→</span></a>
+      <a href="#protocolos" class="fs-menu-link">Protocolos <span>→</span></a>
+      <a href="#resultados" class="fs-menu-link">Antes &amp; Depois <span>→</span></a>
+      <a href="#ritual" class="fs-menu-link">Monte seu Ritual <span>→</span></a>
+      <a href="#contato" class="fs-menu-link">Localização <span>→</span></a>
+    </nav>
+
+    <div class="fs-menu-bottom">
+      <p>Av. Bernardo Sayão, 1180 · Sala 04 · Centro · Imperatriz – MA · Seg a Sáb</p>
+      <a href="https://wa.me/5599984731371?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Ateli%C3%AA%20S%C3%A2ndalo." target="_blank" rel="noopener noreferrer" class="btn btn-gold fs-menu-cta">
+        Agendar pelo WhatsApp · (99) 98473-1371
       </a>
     </div>
-  </aside>
+  </div>
 
-  <!-- Hero Editorial -->
   <main>
+    <!-- CAPÍTULO 1 — HERO ESMERALDA PROFUNDO -->
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Imperatriz – MA · Estética Sensorial</span>
+          <span class="eyebrow">Imperatriz – MA · Estética Clínica &amp; Spa</span>
           <h1 class="hero-title">
-            Sua beleza em ritmo
-            <em>natural<svg class="italic-arc" viewBox="0 0 160 16" preserveAspectRatio="none"><path pathLength="1" d="M4 12 Q80 2 156 11" /></svg></em>
-            e sereno.
+            Cuidado preciso, pele
+            <em>luminosa<svg class="italic-arc" viewBox="0 0 180 16" preserveAspectRatio="none"><path pathLength="1" d="M4 12 Q90 2 176 11" /></svg></em>
+            e pausa real.
           </h1>
           <p class="hero-lead">
-            Cuidados faciais, massagens terapêuticas, design de cílios, sobrancelhas e depilação confortável em um espaço pensado para desacelerar sua rotina.
+            Estética facial, massagens terapêuticas, extensão e lifting de cílios, design de sobrancelhas e depilação a laser em cabines privativas pensadas para o seu bem-estar.
           </p>
 
           <div class="hero-ctas">
             <a href="#ritual" class="btn btn-gold">Montar meu Ritual</a>
-            <a href="#protocolos" class="btn btn-outline-light">Explorar Protocolos</a>
+            <a href="#protocolos" class="btn btn-outline-light">Explorar 12 Protocolos</a>
           </div>
 
-          <ul class="hero-pills" aria-label="Especialidades do estúdio">
-            <li>Limpeza &amp; Peelings</li>
-            <li>Drenagem &amp; Massagens</li>
-            <li>Cílios &amp; Sobrancelhas</li>
-            <li>Depilação a Laser</li>
-          </ul>
+          <div class="hero-intents">
+            <span class="hero-intents-label">Atalho direto — qual é o seu foco hoje?</span>
+            <div class="intent-grid">
+              <button type="button" class="intent-btn" data-jump-universe="facial">Renovar a pele <span>→</span></button>
+              <button type="button" class="intent-btn" data-jump-universe="massagem">Aliviar tensões <span>→</span></button>
+              <button type="button" class="intent-btn" data-jump-universe="cilios">Realçar o olhar <span>→</span></button>
+              <button type="button" class="intent-btn" data-jump-universe="depilacao">Depilação suave <span>→</span></button>
+            </div>
+          </div>
         </div>
 
         <div class="hero-visual">
           <div class="hero-arch">
             <picture>
               <source type="image/webp" srcset="assets/img/hero-estetica.webp" />
-              <img src="assets/img/hero-estetica.jpg" alt="Esteticista no Ateliê Sândalo em ambiente iluminado" width="960" height="1200" fetchpriority="high" />
+              <img src="assets/img/hero-estetica.jpg" alt="Beatriz Salles, esteticista responsável pelo Ateliê Sândalo" width="960" height="1200" fetchpriority="high" />
             </picture>
           </div>
-          <div class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
+          <div class="hero-float-card">
+            <span class="live-dot" aria-hidden="true"></span>
             <div>
-              <strong>Atendimento individual</strong>
-              <span>Seg a Sáb · 8h às 19h · Centro, Imperatriz</span>
+              <strong>Beatriz Salles · Esteticista &amp; Cosmetóloga</strong>
+              <span>Atendimento individual · Centro, Imperatriz – MA</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Marquee Editorial Sutil -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">Limpeza de Pele Botânica</span>
-        <span class="marquee-item">Drenagem Linfática</span>
-        <span class="marquee-item">Lash Lifting</span>
-        <span class="marquee-item">Depilação a Laser LED</span>
-        <span class="marquee-item">Brow Lamination</span>
-        <span class="marquee-item">Massagem Relaxante</span>
-        <span class="marquee-item">Hidragloss &amp; Peeling</span>
-        <span class="marquee-item">Limpeza de Pele Botânica</span>
-        <span class="marquee-item">Drenagem Linfática</span>
-        <span class="marquee-item">Lash Lifting</span>
-        <span class="marquee-item">Depilação a Laser LED</span>
-        <span class="marquee-item">Brow Lamination</span>
-        <span class="marquee-item">Massagem Relaxante</span>
-        <span class="marquee-item">Hidragloss &amp; Peeling</span>
-      </div>
-    </div>
+    <!-- CAPÍTULO 2 — ESSÊNCIA & CREDENCIAIS (MÁRMORE MARFIM) -->
+    <section class="section section-ivory" id="essencia">
+      <div class="container">
+        <div class="stats-ribbon reveal">
+          <div class="stat-card">
+            <strong>4,9 ★</strong>
+            <span>Avaliação média das clientes em Imperatriz</span>
+          </div>
+          <div class="stat-card">
+            <strong>12+</strong>
+            <span>Protocolos faciais, corporais e do olhar</span>
+          </div>
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span>Atendimento privativo com hora marcada</span>
+          </div>
+          <div class="stat-card">
+            <strong>8h – 19h</strong>
+            <span>Horário estendido de segunda a sexta</span>
+          </div>
+        </div>
 
-    <!-- Vitrine Interativa de Protocolos (4 Universos em Abas) -->
-    <section class="section" id="protocolos">
+        <div class="about-grid reveal">
+          <div class="about-img-frame">
+            <picture>
+              <source type="image/webp" srcset="assets/img/ambiente-spa.webp" />
+              <img src="assets/img/ambiente-spa.jpg" alt="Cabine privativa de estética do Ateliê Sândalo" width="1200" height="800" loading="lazy" />
+            </picture>
+          </div>
+          <div>
+            <span class="eyebrow eyebrow--dark">Sobre o Ateliê Sândalo</span>
+            <h2 class="section-title" style="margin-top: 10px;">
+              Técnica clínica aliada ao <em>conforto sensorial</em>
+            </h2>
+            <p class="section-desc" style="margin-top: 14px;">
+              Conduzido por <strong>Beatriz Salles</strong> (Esteticista &amp; Cosmetóloga · CRBM/Estética MA 3914), o Ateliê Sândalo nasceu para unir resultados reais em saúde da pele e estética corporal a um ambiente silencioso, sem pressa e sem atendimentos em série.
+            </p>
+
+            <div class="about-pillars">
+              <div class="pillar-box">
+                <strong>Avaliação antes de cada sessão</strong>
+                <p>Leitura da sensibilidade, hidratação e histórico da pele para escolher os ativos certos.</p>
+              </div>
+              <div class="pillar-box">
+                <strong>Biossegurança rigorosa</strong>
+                <p>Ponteiras esterilizadas, materiais descartáveis e dermocosméticos com registro na Anvisa.</p>
+              </div>
+              <div class="pillar-box">
+                <strong>Conforto térmico e acústico</strong>
+                <p>Maca aquecida, iluminação indireta e aromaterapia botânica em todas as cabines.</p>
+              </div>
+              <div class="pillar-box">
+                <strong>Transparência de valores</strong>
+                <p>Duração, etapas e faixa de investimento claras antes mesmo do agendamento.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO 3 — VITRINE INTERATIVA DE PROTOCOLOS COM MODAIS DETALHADOS (TERRACOTA BLUSH) -->
+    <section class="section section-blush" id="protocolos">
       <div class="container">
         <div class="section-header section-header--split reveal">
           <div>
-            <span class="eyebrow">Cuidados por Universo</span>
-            <h2 class="section-title">Escolha o que sua pele <em>precisa hoje</em></h2>
+            <span class="eyebrow eyebrow--plum">Cardápio de Procedimentos</span>
+            <h2 class="section-title">Explore cada universo e abra <em>todos os detalhes</em></h2>
           </div>
           <p class="section-desc">
-            Navegue pelas abas para explorar cada linha de atendimento e adicione os procedimentos desejados ao seu ritual personalizado.
+            Toque em <strong>Ver detalhes</strong> em qualquer protocolo para ver o passo a passo da sessão, duração e cuidados pós-atendimento.
           </p>
         </div>
 
@@ -161,112 +208,112 @@
           <button type="button" class="protocol-tab" role="tab" aria-selected="false" data-universe="depilacao">Depilação &amp; Cuidados</button>
         </div>
 
-        <div class="protocol-stage reveal">
-          <div class="protocol-media" id="protocol-media">
-            <picture>
-              <source id="protocol-source" type="image/webp" srcset="assets/img/protocolo-facial.webp" />
-              <img id="protocol-img" src="assets/img/protocolo-facial.jpg" alt="Tratamento facial revitalizante no Ateliê Sândalo" width="1000" height="750" />
-            </picture>
-            <span class="protocol-media-tag" id="protocol-tag">Facial &amp; Pele</span>
+        <div class="protocol-layout reveal">
+          <div class="protocol-showcase">
+            <div class="protocol-showcase-media" id="protocol-showcase-media">
+              <picture>
+                <source id="protocol-source" type="image/webp" srcset="assets/img/protocolo-facial.webp" />
+                <img id="protocol-img" src="assets/img/protocolo-facial.jpg" alt="Protocolo facial botânico no Ateliê Sândalo" width="1000" height="750" />
+              </picture>
+              <span class="protocol-showcase-badge" id="protocol-badge">Facial &amp; Pele</span>
+            </div>
+            <div class="protocol-showcase-copy">
+              <h3 id="protocol-title">Pele luminosa, calma e tratada na medida exata</h3>
+              <p id="protocol-desc">Avaliação individual da barreira cutânea antes de cada sessão, com dermocosméticos suaves e extração delicada.</p>
+            </div>
           </div>
 
-          <div class="protocol-body">
-            <h3 id="protocol-title">Pele renovada com toque gentil e alta cosmética</h3>
-            <p id="protocol-desc">Protocolos personalizados para devolver viço, equilibrar oleosidade e suavizar textura sem agredir a barreira cutânea.</p>
-            <div class="protocol-list" id="protocol-list"></div>
-          </div>
+          <div class="protocol-cards" id="protocol-cards"></div>
         </div>
       </div>
     </section>
 
-    <!-- Galeria Horizontal do Espaço (Exploração Lateral) -->
-    <section class="section section-sand" id="espaco">
+    <!-- CAPÍTULO 4 — ANTES & DEPOIS INTERATIVO + GALERIA BENTO COM LIGHTBOX (ÔNIX BOTÂNICO) -->
+    <section class="section section-obsidian" id="resultados">
       <div class="container">
-        <div class="section-header section-header--split reveal">
+        <div class="ba-grid reveal">
           <div>
-            <span class="eyebrow">O Espaço &amp; Experiência</span>
-            <h2 class="section-title">Um refúgio silencioso no <em>coração da cidade</em></h2>
+            <span class="eyebrow">Resultado Real &amp; Natural</span>
+            <h2 class="section-title" style="margin-top: 10px;">
+              Deslize para comparar <em>antes e depois</em>
+            </h2>
+            <p class="section-desc" style="margin-top: 14px;">
+              Protocolo combinado de <strong>Limpeza de Pele Botânica + Revitalização Hidragloss</strong>: redução visível de vermelhidão e congestão de poros, devolvendo luminosidade sem aspecto artificial.
+            </p>
+            <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="#ritual" class="btn btn-gold">Quero esse resultado</a>
+              <button type="button" class="btn btn-outline-light" onclick="openProcedureModal('hidragloss')">Ver protocolo completo</button>
+            </div>
           </div>
-          <div class="carousel-controls" aria-label="Navegar galeria">
-            <button type="button" class="carousel-btn" id="gallery-prev" aria-label="Card anterior">←</button>
-            <button type="button" class="carousel-btn" id="gallery-next" aria-label="Próximo card">→</button>
+
+          <div class="ba-card" id="ba-card" style="--ba-pos: 52%;">
+            <div class="ba-layer">
+              <picture>
+                <source type="image/webp" srcset="assets/img/ba-pele-antes.webp" />
+                <img src="assets/img/ba-pele-antes.jpg" alt="Pele antes da revitalização facial" width="960" height="720" loading="lazy" />
+              </picture>
+            </div>
+            <div class="ba-layer ba-layer--after">
+              <picture>
+                <source type="image/webp" srcset="assets/img/ba-pele-depois.webp" />
+                <img src="assets/img/ba-pele-depois.jpg" alt="Pele depois da revitalização facial com viço e poros suavizados" width="960" height="720" loading="lazy" />
+              </picture>
+            </div>
+            <span class="ba-label ba-label--before">Antes</span>
+            <span class="ba-label ba-label--after">Depois</span>
+            <div class="ba-divider" aria-hidden="true"><div class="ba-handle">⇄</div></div>
+            <input type="range" id="ba-range" class="ba-range" min="6" max="94" value="52" aria-label="Deslize para comparar antes e depois da revitalização facial" />
           </div>
         </div>
 
-        <div class="gallery-track reveal" id="gallery-track">
-          <article class="gallery-card">
-            <div class="gallery-card-img">
-              <picture>
-                <source type="image/webp" srcset="assets/img/ambiente-spa.webp" />
-                <img src="assets/img/ambiente-spa.jpg" alt="Cabine privativa de atendimento no Ateliê Sândalo" width="1200" height="800" loading="lazy" />
-              </picture>
-            </div>
-            <div class="gallery-card-body">
-              <small>Cabine Privativa</small>
-              <h3>Luz natural, linho e silêncio</h3>
-              <p>Ambiente climatizado com isolamento suave, aromas botânicos e maca aquecida para você desligar do ritmo externo.</p>
-            </div>
-          </article>
+        <!-- Galeria Bento com Lightbox Modal -->
+        <div class="section-header section-header--split reveal" style="margin-bottom: 24px;">
+          <div>
+            <span class="eyebrow">Galeria Interativa</span>
+            <h2 class="section-title">Toque em qualquer foto para <em>ampliar</em></h2>
+          </div>
+          <p class="section-desc">Conheça de perto as cabines, texturas e o acabamento de cada procedimento.</p>
+        </div>
 
-          <article class="gallery-card">
-            <div class="gallery-card-img">
-              <picture>
-                <source type="image/webp" srcset="assets/img/protocolo-facial.webp" />
-                <img src="assets/img/protocolo-facial.jpg" alt="Cuidado facial com dermocosméticos selecionados" width="1000" height="750" loading="lazy" />
-              </picture>
-            </div>
-            <div class="gallery-card-body">
-              <small>Avaliação Individual</small>
-              <h3>Ativos escolhidos para a sua pele</h3>
-              <p>Cada sessão começa com leitura da sensibilidade e hidratação da pele, evitando protocolos genéricos.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card">
-            <div class="gallery-card-img">
-              <picture>
-                <source type="image/webp" srcset="assets/img/protocolo-massagem.webp" />
-                <img src="assets/img/protocolo-massagem.jpg" alt="Aromaterapia e óleos essenciais mornos" width="1000" height="750" loading="lazy" />
-              </picture>
-            </div>
-            <div class="gallery-card-body">
-              <small>Terapia Corporal</small>
-              <h3>Óleos botânicos e toque preciso</h3>
-              <p>Drenagem e relaxamento com pressão ajustada ao seu conforto para alívio real de tensões e inchaço.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card">
-            <div class="gallery-card-img">
-              <picture>
-                <source type="image/webp" srcset="assets/img/protocolo-cilios.webp" />
-                <img src="assets/img/protocolo-cilios.jpg" alt="Visagismo de cílios e sobrancelhas" width="1000" height="750" loading="lazy" />
-              </picture>
-            </div>
-            <div class="gallery-card-body">
-              <small>Visagismo do Olhar</small>
-              <h3>Acabamento leve e duradouro</h3>
-              <p>Cílios e sobrancelhas desenhados para valorizar sua expressão sem pesar ou danificar os fios naturais.</p>
-            </div>
-          </article>
+        <div class="bento-grid reveal">
+          <div class="bento-item bento-item--wide" data-lightbox-idx="0" role="button" tabindex="0" aria-label="Ampliar foto da Cabine Principal Sândalo">
+            <picture><source type="image/webp" srcset="assets/img/ambiente-spa.webp" /><img src="assets/img/ambiente-spa.jpg" alt="Cabine Principal Sândalo" loading="lazy" /></picture>
+            <div class="bento-caption"><div><strong>Cabine Principal</strong><span>Ampliar ↗</span></div></div>
+          </div>
+          <div class="bento-item" data-lightbox-idx="1" role="button" tabindex="0" aria-label="Ampliar foto do Ritual Facial">
+            <picture><source type="image/webp" srcset="assets/img/protocolo-facial.webp" /><img src="assets/img/protocolo-facial.jpg" alt="Ritual Facial" loading="lazy" /></picture>
+            <div class="bento-caption"><div><strong>Facial Botânico</strong><span>Ampliar ↗</span></div></div>
+          </div>
+          <div class="bento-item" data-lightbox-idx="2" role="button" tabindex="0" aria-label="Ampliar foto da Massagem Relaxante">
+            <picture><source type="image/webp" srcset="assets/img/protocolo-massagem.webp" /><img src="assets/img/protocolo-massagem.jpg" alt="Massagem Relaxante" loading="lazy" /></picture>
+            <div class="bento-caption"><div><strong>Massagens &amp; Spa</strong><span>Ampliar ↗</span></div></div>
+          </div>
+          <div class="bento-item" data-lightbox-idx="3" role="button" tabindex="0" aria-label="Ampliar foto de Cílios e Sobrancelhas">
+            <picture><source type="image/webp" srcset="assets/img/protocolo-cilios.webp" /><img src="assets/img/protocolo-cilios.jpg" alt="Cílios e Sobrancelhas" loading="lazy" /></picture>
+            <div class="bento-caption"><div><strong>Cílios &amp; Olhar</strong><span>Ampliar ↗</span></div></div>
+          </div>
+          <div class="bento-item" data-lightbox-idx="4" role="button" tabindex="0" aria-label="Ampliar foto de Depilação a Laser">
+            <picture><source type="image/webp" srcset="assets/img/protocolo-depilacao.webp" /><img src="assets/img/protocolo-depilacao.jpg" alt="Depilação a Laser" loading="lazy" /></picture>
+            <div class="bento-caption"><div><strong>Laser Confortável</strong><span>Ampliar ↗</span></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Configurador Interativo "Monte seu Ritual" -->
-    <section class="section section-dark" id="ritual">
+    <!-- CAPÍTULO 5 — MONTE SEU RITUAL + DEPOIMENTOS (MARFIM SEDA) -->
+    <section class="section section-ivory" id="ritual">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Experiência Sob Medida</span>
-          <h2 class="section-title">Monte seu <em>ritual</em> e envie direto no WhatsApp</h2>
+          <span class="eyebrow eyebrow--dark">Agendamento Inteligente</span>
+          <h2 class="section-title">Monte seu <em>ritual</em> com estimativa na hora</h2>
           <p class="section-desc">
-            Combine um ou mais cuidados abaixo. Calculamos o tempo estimado da sua sessão e montamos a mensagem pronta para agendar sem burocracia.
+            Combine os procedimentos que deseja fazer no mesmo dia. Calculamos duração e valor estimado automaticamente para enviar direto no WhatsApp.
           </p>
         </div>
 
         <div class="ritual-grid reveal">
           <div>
-            <span class="eyebrow" style="font-size: 0.7rem;">1. Selecione os cuidados</span>
+            <span class="eyebrow eyebrow--dark" style="font-size: 0.7rem;">1. Selecione os cuidados</span>
             <div class="ritual-chips" id="ritual-chips"></div>
 
             <div class="ritual-inputs">
@@ -276,20 +323,23 @@
                   <option value="Manhã (8h às 12h)">Manhã (8h às 12h)</option>
                   <option value="Tarde (13h às 17h)" selected>Tarde (13h às 17h)</option>
                   <option value="Fim de tarde (17h às 19h)">Fim de tarde (17h às 19h)</option>
-                  <option value="Horário flexível">Horário flexível</option>
+                  <option value="Sábado (8h às 16h)">Sábado (8h às 16h)</option>
                 </select>
               </div>
               <div class="field">
                 <label for="ritual-name">3. Seu nome (opcional)</label>
-                <input type="text" id="ritual-name" placeholder="Ex.: Mariana" />
+                <input type="text" id="ritual-name" placeholder="Ex.: Larissa" />
               </div>
             </div>
           </div>
 
           <div class="ritual-summary">
             <div class="ritual-summary-top">
-              <strong style="font-family: var(--font-serif); font-size: 1.45rem;">Resumo do seu Ritual</strong>
-              <span class="ritual-duration" id="ritual-duration">~2h 15min</span>
+              <strong style="font-family: var(--font-serif); font-size: 1.55rem;">Seu Ritual</strong>
+              <div class="ritual-badges">
+                <span class="ritual-pill" id="ritual-duration">~2h 15min</span>
+                <span class="ritual-pill ritual-pill--soft" id="ritual-estimate">Estimativa: R$ 345</span>
+              </div>
             </div>
             <div class="ritual-preview" id="ritual-preview"></div>
             <div class="ritual-actions">
@@ -302,14 +352,42 @@
             </div>
           </div>
         </div>
+
+        <!-- Depoimentos -->
+        <div class="testimonials-grid reveal">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>“Fiz a limpeza de pele botânica junto com a massagem relaxante e saí renovada. O espaço é silencioso, cheiroso e o atendimento não tem aquela pressa de clínica comum.”</p>
+            <div class="testimonial-author">
+              <strong>Camila Ferreira</strong>
+              <span>Limpeza de Pele + Massagem · Imperatriz – MA</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>“Melhor lash lifting que já fiz. Meus cílios ficaram super curvados e naturais, duraram mais de seis semanas sem precisar de máscara.”</p>
+            <div class="testimonial-author">
+              <strong>Renata Oliveira</strong>
+              <span>Lash Lifting &amp; Brow Lamination · Imperatriz – MA</span>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="5 de 5 estrelas">★★★★★</div>
+            <p>“Comecei a depilação a laser com receio por ter pele sensível, mas a ponteira gelada faz toda a diferença. Atendimento impecável do início ao fim.”</p>
+            <div class="testimonial-author">
+              <strong>Juliana Mendes</strong>
+              <span>Depilação a Laser LED · Imperatriz – MA</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Dúvidas Frequentes -->
-    <section class="section" id="duvidas">
+    <!-- CAPÍTULO 6 — DÚVIDAS & LOCALIZAÇÃO COM MINIMAPA (SÁLVIA SUAVE) -->
+    <section class="section section-sage" id="contato">
       <div class="container">
         <div class="section-header reveal" style="text-align: center; align-items: center;">
-          <span class="eyebrow">Antes da sua visita</span>
+          <span class="eyebrow eyebrow--dark">Antes da sua visita</span>
           <h2 class="section-title">Dúvidas <em>frequentes</em></h2>
         </div>
 
@@ -319,109 +397,187 @@
               <span>Posso combinar mais de um procedimento no mesmo dia?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel">
-              <div>
-                <p>Sim. Muitas clientes combinam limpeza de pele com drenagem ou design de sobrancelhas e lash lifting na mesma visita. Basta selecionar os itens no configurador acima para reservarmos o bloco de horário ideal.</p>
-              </div>
-            </div>
+            <div class="faq-panel"><div><p>Sim. Você pode montar um bloco contínuo combinando facial, massagem, cílios ou depilação no configurador acima para aproveitarmos melhor o seu tempo.</p></div></div>
           </div>
-
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>A depilação a laser incomoda ou deixa a pele sensível?</span>
+              <span>Quais formas de pagamento o Ateliê Sândalo aceita?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel">
-              <div>
-                <p>Trabalhamos com ponteira resfriada e finalização com gel botânico calmante, reduzindo bastante o desconforto térmico. A pele pode ficar levemente rosada por poucas horas, sem impedir sua rotina.</p>
-              </div>
-            </div>
+            <div class="faq-panel"><div><p>Aceitamos Pix, cartão de débito e cartão de crédito com parcelamento em pacotes de sessões (como depilação a laser e drenagem linfática).</p></div></div>
           </div>
-
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Quanto tempo dura o Lash Lifting e a extensão de cílios?</span>
+              <span>Como devo preparar a pele para a depilação a laser?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
-            <div class="faq-panel">
-              <div>
-                <p>O Lash Lifting mantém a curvatura natural de 5 a 7 semanas sem necessidade de manutenção. Já a extensão Volume Brasileiro tem manutenção recomendada entre 15 e 21 dias.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Como funciona o agendamento e o cancelamento?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <div>
-                <p>O agendamento é feito diretamente pelo WhatsApp (99) 98473-1371. Caso precise reagendar, pedimos apenas aviso com pelo menos 12 horas de antecedência.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Localização com Minimapa Interativo -->
-    <section class="section section-sand" id="contato">
-      <div class="container contact-grid reveal">
-        <div>
-          <span class="eyebrow">Localização &amp; Contato</span>
-          <h2 class="section-title" style="margin-top: 10px;">Venha viver seu momento no <em>Centro de Imperatriz</em></h2>
-          <div class="contact-meta">
-            <p><strong>Endereço:</strong> Av. Bernardo Sayão, 1180 — Centro, Imperatriz – MA, CEP 65900-490</p>
-            <p><strong>Horário:</strong> Segunda a Sábado, das 8h às 19h (atendimento com hora marcada)</p>
-            <p><strong>WhatsApp:</strong> (99) 98473-1371 · <strong>Instagram:</strong> @ateliesandalo</p>
-          </div>
-          <div class="contact-btns">
-            <a href="https://wa.me/5599984731371?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Ateli%C3%AA%20S%C3%A2ndalo." target="_blank" rel="noopener noreferrer" class="btn btn-dark">
-              Agendar pelo WhatsApp
-            </a>
-            <button type="button" id="copy-address-btn" class="btn btn-outline-dark">
-              Copiar Endereço
-            </button>
-            <a href="https://www.instagram.com/ateliesandalo/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
-              @ateliesandalo
-            </a>
+            <div class="faq-panel"><div><p>Recomendamos raspar a área com lâmina 24 horas antes da sessão, evitar cera ou pinça nas semanas anteriores e chegar com a pele limpa e sem cremes.</p></div></div>
           </div>
         </div>
 
-        <div class="minimap-wrap">
-          <iframe
-            title="Mapa do Ateliê Sândalo — Centro, Imperatriz – MA"
-            src="https://maps.google.com/maps?q=Av.%20Bernardo%20Sayao,%201180,%20Centro,%20Imperatriz%20-%20MA&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Av.+Bernardo+Sayao,+1180,+Centro,+Imperatriz+-+MA"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="minimap-pill"
-          >
-            Abrir no Google Maps →
-          </a>
+        <div class="contact-grid reveal">
+          <div>
+            <span class="eyebrow eyebrow--dark">Como Chegar</span>
+            <h2 class="section-title" style="margin-top: 8px;">No coração do <em>Centro de Imperatriz</em></h2>
+            <div class="contact-meta">
+              <p><strong>Endereço:</strong> Av. Bernardo Sayão, 1180 · Sala 04 · Centro · Imperatriz – MA · CEP 65900-490</p>
+              <p><strong>Horário:</strong> Seg a Sex, 8h às 19h · Sáb, 8h às 16h (hora marcada)</p>
+              <p><strong>WhatsApp:</strong> (99) 98473-1371 · <strong>E-mail:</strong> contato@ateliesandalo.com.br</p>
+            </div>
+            <div class="contact-btns">
+              <a href="https://wa.me/5599984731371?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Ateli%C3%AA%20S%C3%A2ndalo." target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
+                Agendar no WhatsApp
+              </a>
+              <button type="button" id="copy-address-btn" class="btn btn-outline-dark">Copiar Endereço</button>
+              <a href="https://www.instagram.com/ateliesandalo/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">@ateliesandalo</a>
+            </div>
+          </div>
+
+          <div class="minimap-wrap">
+            <iframe
+              title="Mapa do Ateliê Sândalo — Centro, Imperatriz – MA"
+              src="https://maps.google.com/maps?q=Av.%20Bernardo%20Sayao,%201180,%20Centro,%20Imperatriz%20-%20MA&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+Bernardo+Sayao,+1180,+Centro,+Imperatriz+-+MA" target="_blank" rel="noopener noreferrer" class="minimap-pill">
+              Traçar rota no Maps →
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé -->
+  <!-- RODAPÉ EMPRESARIAL COMPLETO -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <img src="assets/img/logo-sandalo.svg" alt="Logo Ateliê Sândalo" class="brand-logo" style="width:32px;height:32px;" />
-        <div>
-          <span class="brand-name" style="font-size:1.15rem;">Ateliê Sândalo</span>
-          <span style="font-size:0.74rem;color:rgba(246,241,234,0.6);">Av. Bernardo Sayão, 1180 · Centro · Imperatriz – MA</span>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand">
+            <img src="assets/img/logo-sandalo.svg" alt="Logo Ateliê Sândalo" class="brand-logo" />
+            <div>
+              <span class="brand-name">Ateliê Sândalo</span>
+              <span class="brand-sub">Estética &amp; Bem-Estar</span>
+            </div>
+          </div>
+          <div class="footer-legal-box">
+            <p><strong>Ateliê Sândalo Estética &amp; Bem-Estar Ltda.</strong></p>
+            <p>CNPJ: 48.621.904/0001-32</p>
+            <p>Resp. Técnica: Beatriz Salles · CRBM/Estética MA 3914</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#essencia">A Clínica</a></li>
+            <li><a href="#protocolos">Protocolos</a></li>
+            <li><a href="#resultados">Antes &amp; Depois</a></li>
+            <li><a href="#ritual">Monte seu Ritual</a></li>
+            <li><a href="#contato">Localização</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atendimento</h4>
+          <ul>
+            <li><a href="https://wa.me/5599984731371" target="_blank" rel="noopener noreferrer">WhatsApp: (99) 98473-1371</a></li>
+            <li><a href="mailto:contato@ateliesandalo.com.br">contato@ateliesandalo.com.br</a></li>
+            <li><a href="https://www.instagram.com/ateliesandalo/" target="_blank" rel="noopener noreferrer">Instagram: @ateliesandalo</a></li>
+            <li>Seg a Sex: 8h às 19h · Sáb: 8h às 16h</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Endereço</h4>
+          <ul>
+            <li>Av. Bernardo Sayão, 1180 · Sala 04</li>
+            <li>Centro · Imperatriz – MA</li>
+            <li>CEP 65900-490 · Brasil</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Av.+Bernardo+Sayao,+1180,+Centro,+Imperatriz+-+MA" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Abrir no Google Maps →</a></li>
+          </ul>
         </div>
       </div>
-      <p>WhatsApp (99) 98473-1371 · @ateliesandalo</p>
+
+      <div class="footer-bottom">
+        <span>© 2026 Ateliê Sândalo Estética &amp; Bem-Estar Ltda. Todos os direitos reservados.</span>
+        <div class="footer-legal-links">
+          <button type="button" id="open-lgpd-btn">Política de Privacidade (LGPD)</button>
+          <button type="button" id="open-policy-btn">Política de Agendamento</button>
+        </div>
+      </div>
     </div>
   </footer>
+
+  <!-- MODAL DETALHADO DE PROCEDIMENTO -->
+  <div class="modal-backdrop" id="procedure-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="pm-title">
+    <div class="modal-card">
+      <div class="modal-media">
+        <picture>
+          <source id="pm-source" type="image/webp" srcset="assets/img/protocolo-facial.webp" />
+          <img id="pm-img" src="assets/img/protocolo-facial.jpg" alt="Detalhes do protocolo" />
+        </picture>
+        <button type="button" class="modal-close" data-close-modal aria-label="Fechar modal">×</button>
+      </div>
+      <div class="modal-body">
+        <span class="eyebrow eyebrow--plum" id="pm-eyebrow">Facial &amp; Pele</span>
+        <h3 id="pm-title" style="font-family:var(--font-serif);font-size:2rem;color:var(--emerald-900);margin-top:6px;">Limpeza de Pele Botânica</h3>
+        <div class="modal-meta-row">
+          <span class="modal-tag modal-tag--plum" id="pm-price">R$ 180</span>
+          <span class="modal-tag" id="pm-duration">75 minutos</span>
+          <span class="modal-tag" id="pm-freq">A cada 30 a 45 dias</span>
+        </div>
+        <p id="pm-short" style="font-size:0.92rem;color:var(--ink-muted);"></p>
+        <strong style="display:block;margin-top:16px;font-size:0.84rem;color:var(--emerald-900);text-transform:uppercase;letter-spacing:0.08em;">O que inclui na sessão</strong>
+        <ul class="modal-steps" id="pm-steps"></ul>
+        <div class="modal-aftercare" id="pm-aftercare"></div>
+        <div class="modal-actions">
+          <a id="pm-wa-btn" href="https://wa.me/5599984731371" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Agendar no WhatsApp</a>
+          <button type="button" id="pm-add-btn" class="btn btn-outline-dark">+ Adicionar ao meu Ritual</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DA GALERIA -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visualização ampliada da foto">
+    <div class="lightbox-card">
+      <div class="lightbox-img-wrap">
+        <picture>
+          <source id="lb-source" type="image/webp" srcset="assets/img/ambiente-spa.webp" />
+          <img id="lb-img" src="assets/img/ambiente-spa.jpg" alt="Foto ampliada do estúdio" />
+        </picture>
+      </div>
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lb-title" style="font-family:var(--font-serif);font-size:1.35rem;display:block;">Cabine Principal</strong>
+          <span id="lb-sub" style="font-size:0.8rem;color:var(--gold);">1 de 5</span>
+        </div>
+        <div class="lightbox-nav">
+          <button type="button" class="lightbox-btn" id="lb-prev" aria-label="Foto anterior">←</button>
+          <button type="button" class="lightbox-btn" id="lb-next" aria-label="Próxima foto">→</button>
+          <button type="button" class="lightbox-btn" data-close-modal aria-label="Fechar visualização">×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INSTITUCIONAL (LGPD / POLÍTICA) -->
+  <div class="modal-backdrop" id="legal-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="legal-title">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <h3 id="legal-title" style="font-family:var(--font-serif);font-size:1.7rem;color:var(--emerald-900);">Política de Privacidade</h3>
+          <button type="button" class="fs-close-btn" style="width:36px;height:36px;color:var(--emerald-900);border-color:var(--border-light);" data-close-modal aria-label="Fechar">×</button>
+        </div>
+        <p id="legal-body" style="margin-top:14px;font-size:0.9rem;color:var(--ink-muted);line-height:1.68;"></p>
+        <div style="margin-top:20px;">
+          <button type="button" class="btn btn-emerald btn-sm" data-close-modal>Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/js/app.js" defer></script>
