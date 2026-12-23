@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 14px;
+  padding: 8px 10px 8px 12px;
   border-radius: 999px;
   background: rgba(20, 16, 14, 0.34);
   backdrop-filter: blur(12px);
@@ -133,9 +133,9 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 .brand-name {
   font-family: var(--serif);
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.08em;
   color: var(--light);
   white-space: nowrap;
 }
@@ -199,6 +199,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   transition: background 0.25s, transform 0.25s;
 }
 
+.ritual-pill-btn[hidden] { display: none; }
 .ritual-pill-btn:hover { background: rgba(216, 178, 130, 0.24); }
 .ritual-dot {
   width: 6px;
@@ -504,10 +505,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 }
 
 .story-bar-label {
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: rgba(249, 244, 238, 0.65);
+  color: rgba(249, 244, 238, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color 0.3s;
 }
 
@@ -627,12 +631,12 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .hero-glass-strip::-webkit-scrollbar { display: none; }
 
 .hero-mini-card {
-  flex: 0 0 198px;
+  flex: 0 0 206px;
   scroll-snap-align: start;
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 11px 14px;
+  gap: 12px;
+  padding: 12px 15px;
   border-radius: 16px;
   background: rgba(20, 16, 14, 0.56);
   backdrop-filter: blur(14px);
@@ -649,9 +653,11 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 .mini-num {
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  line-height: 1;
   color: var(--champagne);
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .hero-mini-card strong {
@@ -881,7 +887,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
    CHAPTER 2: AUTO-GLIDING + FINGER-DRAGGABLE SIGNATURE CAROUSEL
    ========================================================================== */
 .carousel-controls {
-  display: flex;
+  display: none;
   gap: 10px;
 }
 
@@ -947,6 +953,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
   pointer-events: none;
   transition: transform 0.6s var(--ease);
 }
@@ -970,30 +977,37 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .pill-champagne {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(216, 178, 130, 0.92);
+  background: rgba(216, 178, 130, 0.94);
   color: var(--noir);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pill-dark {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(20, 16, 14, 0.72);
+  background: rgba(20, 16, 14, 0.78);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(235, 210, 176, 0.24);
+  border: 1px solid rgba(235, 210, 176, 0.28);
   color: var(--champagne-light);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .glide-bottom h3 {
@@ -1085,6 +1099,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  object-position: center 24%;
   transition: transform 0.6s var(--ease);
 }
 
@@ -2108,22 +2123,25 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
    ========================================================================== */
 [data-reveal] {
   opacity: 0;
-  transition: opacity 0.8s var(--ease), transform 0.85s var(--ease), clip-path 0.95s var(--ease);
-  will-change: transform, opacity;
+  transition: opacity 0.75s var(--ease), transform 0.8s var(--ease);
 }
 
-[data-reveal="up"] { transform: translateY(32px); }
-[data-reveal="left"] { transform: translateX(-34px); }
-[data-reveal="right"] { transform: translateX(34px); }
-[data-reveal="scale"] { transform: scale(0.95); }
+[data-reveal="up"] { transform: translateY(28px); }
+[data-reveal="left"] { transform: translateX(-24px); }
+[data-reveal="right"] { transform: translateX(24px); }
+[data-reveal="scale"] { transform: scale(0.96); }
 [data-reveal="curtain"] {
-  clip-path: inset(12% 0 0 0 round 26px);
-  transform: translateY(22px);
+  clip-path: inset(10% 0 0 0 round 26px);
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease), transform 0.85s var(--ease), clip-path 0.95s var(--ease);
 }
 
 [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+}
+
+[data-reveal="curtain"].is-visible {
   clip-path: inset(0 0 0 0 round 26px);
 }
 
@@ -2140,10 +2158,13 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   .container { width: min(1180px, calc(100% - 64px)); }
   .section { padding: 96px 0; }
 
+  .brand-name { font-size: 1.02rem; letter-spacing: 0.11em; }
   .ritual-pill-label { display: inline; }
   .btn-header-cta { display: inline-flex; }
+  .carousel-controls { display: flex; }
 
-  .hero { padding: 112px 0 42px; }
+  .hero { padding: 118px 0 44px; }
+  .hero-bg-img { object-position: center 24%; }
   .hero-glass-strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -2164,6 +2185,10 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
   .glide-card { flex: 0 0 315px; }
   .film-card { flex: 0 0 340px; }
+
+  .filter-pills {
+    justify-content: center;
+  }
 
   .catalog-grid {
     grid-template-columns: repeat(3, 1fr);

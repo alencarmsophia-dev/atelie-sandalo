@@ -20,6 +20,7 @@
       id: 'limpeza-profunda',
       cat: 'facial',
       catLabel: 'Estética Facial',
+      pillLabel: 'Facial',
       title: 'Limpeza de Pele Botânica',
       short: 'Desobstrução suave com vapor de ozônio, extração atraumática e máscara calmante.',
       desc: 'Protocolo completo para renovar a textura da pele sem marcas ou vermelhidão excessiva, combinando emolientes naturais, LED terapêutico e hidratação restauradora.',
@@ -41,6 +42,7 @@
       id: 'revitalizacao-glow',
       cat: 'facial',
       catLabel: 'Estética Facial',
+      pillLabel: 'Facial',
       title: 'Revitalização Glow & Vitamina C',
       short: 'Luminosidade imediata, uniformização do tom e toque aveludado em 60 minutos.',
       desc: 'Ideal para peles cansadas, opacas ou antes de eventos especiais. Combina peeling de diamante ultraleve, infusão de vitamina C estabilizada e drenagem facial com gua sha.',
@@ -62,6 +64,7 @@
       id: 'microagulhamento-colageno',
       cat: 'facial',
       catLabel: 'Estética Facial',
+      pillLabel: 'Facial',
       title: 'Indução de Colágeno & Poros',
       short: 'Estímulo dérmico controlado para poros dilatados, textura irregular e linhas finas.',
       desc: 'Técnica precisa com drug delivery estéril de fatores de crescimento e silício orgânico, devolvendo firmeza progressiva com anestésico tópico para máximo conforto.',
@@ -69,8 +72,8 @@
       duration: 70,
       freq: 'Mensal (3 sessões)',
       ideal: 'Poros, textura e firmeza',
-      img: 'assets/img/ritual-skincare.webp',
-      fallback: 'assets/img/ritual-skincare.jpg',
+      img: 'assets/img/protocolo-led.webp',
+      fallback: 'assets/img/protocolo-led.jpg',
       steps: [
         'Avaliação da espessura cutânea e anestésico tópico',
         'Microcanais controlados com cartucho individual lacrado',
@@ -85,6 +88,7 @@
       id: 'drenagem-autoral',
       cat: 'massagem',
       catLabel: 'Massagens & Spa',
+      pillLabel: 'Massagens',
       title: 'Drenagem Linfática Autoral',
       short: 'Redução imediata de inchaço, sensação de leveza e contorno corporal suave.',
       desc: 'Manobras rítmicas, precisas e indolores que estimulam o sistema linfático, aliviam retenção hídrica nas pernas e abdômen e promovem relaxamento profundo.',
@@ -106,6 +110,7 @@
       id: 'ritual-pedras-quentes',
       cat: 'massagem',
       catLabel: 'Massagens & Spa',
+      pillLabel: 'Massagens',
       title: 'Massagem Relaxante Pedras Quentes',
       short: 'Calor terapêutico de basalto e óleos mornos para dissolver tensões musculares.',
       desc: 'Experiência sensorial em maca aquecida com pedras de basalto aquecidas e blend botânico de sândalo, ideal para aliviar estresse, insônia e rigidez nos ombros.',
@@ -113,8 +118,8 @@
       duration: 75,
       freq: 'Quinzenal ou sempre que precisar',
       ideal: 'Estresse e tensão muscular',
-      img: 'assets/img/ambiente-spa.webp',
-      fallback: 'assets/img/ambiente-spa.jpg',
+      img: 'assets/img/protocolo-pedras.webp',
+      fallback: 'assets/img/protocolo-pedras.jpg',
       steps: [
         'Escalda-pés aromático com sais minerais',
         'Deslizamento com óleo morno de sândalo e camomila',
@@ -127,6 +132,7 @@
       id: 'modeladora-escultora',
       cat: 'massagem',
       catLabel: 'Massagens & Spa',
+      pillLabel: 'Massagens',
       title: 'Massagem Modeladora Escultora',
       short: 'Ativação circulatória e definição de silhueta sem hematomas.',
       desc: 'Técnica vigorosa e inteligente focada em cintura, flancos e coxas, associada a ativos termoativos suaves para melhorar o aspecto da celulite e firmeza.',
@@ -134,8 +140,8 @@
       duration: 60,
       freq: '2x por semana',
       ideal: 'Contorno e circulação',
-      img: 'assets/img/protocolo-massagem.webp',
-      fallback: 'assets/img/protocolo-massagem.jpg',
+      img: 'assets/img/ambiente-spa.webp',
+      fallback: 'assets/img/ambiente-spa.jpg',
       steps: [
         'Esfoliação corporal suave para permeação de ativos',
         'Aplicação de creme firmador com cafeína vetorizada',
@@ -150,6 +156,7 @@
       id: 'lash-lifting',
       cat: 'cilios',
       catLabel: 'Cílios & Sobrancelhas',
+      pillLabel: 'Cílios',
       title: 'Lash Lifting & Nutrição',
       short: 'Curvatura natural dos seus próprios cílios com coloração e queratina.',
       desc: 'Realça o olhar sem necessidade de extensões ou manutenção quinzenal. Curva, alinha, tinge e nutre os fios naturais com efeito elegante que dura até 6 semanas.',
@@ -171,6 +178,7 @@
       id: 'brow-lamination',
       cat: 'cilios',
       catLabel: 'Cílios & Sobrancelhas',
+      pillLabel: 'Sobrancelhas',
       title: 'Brow Lamination & Visagismo',
       short: 'Alinhamento moderno que traz volume natural e moldura harmônica ao rosto.',
       desc: 'Reposiciona os fios da sobrancelha para preencher falhas leves e criar um desenho polido, leve e personalizado ao seu formato facial.',
@@ -178,8 +186,8 @@
       duration: 50,
       freq: 'A cada 45 dias',
       ideal: 'Sobrancelhas desalinhadas ou finas',
-      img: 'assets/img/protocolo-cilios.webp',
-      fallback: 'assets/img/protocolo-cilios.jpg',
+      img: 'assets/img/protocolo-brow.webp',
+      fallback: 'assets/img/protocolo-brow.jpg',
       steps: [
         'Mapeamento visagista respeitando a arquitetura natural',
         'Alinhamento com loção suave enriquecida',
@@ -192,6 +200,7 @@
       id: 'design-estrategico',
       cat: 'cilios',
       catLabel: 'Cílios & Sobrancelhas',
+      pillLabel: 'Olhar',
       title: 'Design Estratégico + Henna Soft',
       short: 'Acabamento sombreado natural que valoriza o olhar sem pesar.',
       desc: 'Design personalizado com mapeamento milimétrico e opção de henna degradê suave para corrigir pequenas assimetrias com naturalidade absoluta.',
@@ -215,6 +224,7 @@
       id: 'laser-axilas-virilha',
       cat: 'depilacao',
       catLabel: 'Depilação a Laser',
+      pillLabel: 'Laser',
       title: 'Laser LED · Axilas + Virilha',
       short: 'Ponteira ultra-resfriada para conforto superior e pele lisa e uniforme.',
       desc: 'Tecnologia de laser LED com resfriamento contínuo que protege a epiderme, reduz foliculite e clareia gradualmente o aspecto sombreado da região.',
@@ -236,6 +246,7 @@
       id: 'laser-pernas-completas',
       cat: 'depilacao',
       catLabel: 'Depilação a Laser',
+      pillLabel: 'Laser',
       title: 'Laser LED · Pernas Completas',
       short: 'Sessão ágil em varredura contínua para liberdade duradoura.',
       desc: 'Cobertura uniforme da coxa ao tornozelo com tecnologia segura para peles brasileiras, eliminando pelos encravados e irritações de lâmina.',
@@ -243,8 +254,8 @@
       duration: 45,
       freq: 'A cada 35–45 dias',
       ideal: 'Pele macia sem foliculite',
-      img: 'assets/img/protocolo-depilacao.webp',
-      fallback: 'assets/img/protocolo-depilacao.jpg',
+      img: 'assets/img/protocolo-laser-pernas.webp',
+      fallback: 'assets/img/protocolo-laser-pernas.jpg',
       steps: [
         'Mapeamento das áreas e demarcação segura',
         'Gel refrigerado de proteção térmica',
@@ -257,6 +268,7 @@
       id: 'laser-rosto-buco',
       cat: 'depilacao',
       catLabel: 'Depilação a Laser',
+      pillLabel: 'Laser',
       title: 'Laser LED · Buço & Contorno Facial',
       short: 'Precisão delicada para pelos faciais sem manchas ou agressão.',
       desc: 'Protocolo delicado desenvolvido para a pele fina do rosto, com energia calibrada para conforto e prevenção de manchas pós-inflamatórias.',
@@ -264,8 +276,8 @@
       duration: 20,
       freq: 'A cada 30 dias',
       ideal: 'Buço, queixo e costeletas',
-      img: 'assets/img/hero-capa.webp',
-      fallback: 'assets/img/hero-capa.jpg',
+      img: 'assets/img/ritual-skincare.webp',
+      fallback: 'assets/img/ritual-skincare.jpg',
       steps: [
         'Higienização e proteção ocular certificada',
         'Ajuste fino de energia para pele facial',
@@ -277,12 +289,12 @@
   ];
 
   const STUDIO_GALLERY = [
-    { img: 'assets/img/hero-capa.webp', fallback: 'assets/img/hero-capa.jpg', caption: 'Protocolo Facial Glow · Iluminação natural e ativos concentrados' },
     { img: 'assets/img/ambiente-spa.webp', fallback: 'assets/img/ambiente-spa.jpg', caption: 'Sala privativa com iluminação acolhedora e aromaterapia' },
-    { img: 'assets/img/ritual-skincare.webp', fallback: 'assets/img/ritual-skincare.jpg', caption: 'Curadoria de séruns botânicos e quartzo rosa' },
-    { img: 'assets/img/protocolo-massagem.webp', fallback: 'assets/img/protocolo-massagem.jpg', caption: 'Drenagem linfática e massagens autorais em maca aquecida' },
-    { img: 'assets/img/protocolo-cilios.webp', fallback: 'assets/img/protocolo-cilios.jpg', caption: 'Lash lifting, brow lamination e visagismo do olhar' },
-    { img: 'assets/img/protocolo-depilacao.webp', fallback: 'assets/img/protocolo-depilacao.jpg', caption: 'Depilação a laser com ponteira resfriada para máximo conforto' }
+    { img: 'assets/img/protocolo-pedras.webp', fallback: 'assets/img/protocolo-pedras.jpg', caption: 'Terapia térmica com pedras vulcânicas em maca aquecida' },
+    { img: 'assets/img/protocolo-led.webp', fallback: 'assets/img/protocolo-led.jpg', caption: 'Fototerapia LED regeneradora para viço e colágeno' },
+    { img: 'assets/img/protocolo-brow.webp', fallback: 'assets/img/protocolo-brow.jpg', caption: 'Brow lamination e visagismo personalizado do olhar' },
+    { img: 'assets/img/protocolo-laser-pernas.webp', fallback: 'assets/img/protocolo-laser-pernas.jpg', caption: 'Laser LED com ponteira resfriada para máximo conforto' },
+    { img: 'assets/img/ritual-skincare.webp', fallback: 'assets/img/ritual-skincare.jpg', caption: 'Curadoria de séruns botânicos e quartzo rosa' }
   ];
 
   const state = {
@@ -453,9 +465,9 @@
   const vitrineTrack = document.getElementById('vitrine-track');
   const vitrineViewport = document.getElementById('vitrine-viewport');
   const featuredList = [
-    PROCEDURES[0], PROCEDURES[1], PROCEDURES[3],
-    PROCEDURES[4], PROCEDURES[6], PROCEDURES[7],
-    PROCEDURES[9], PROCEDURES[2]
+    PROCEDURES[0], PROCEDURES[3], PROCEDURES[4],
+    PROCEDURES[6], PROCEDURES[7], PROCEDURES[2],
+    PROCEDURES[10]
   ];
 
   const renderVitrineCard = (p) => `
@@ -466,7 +478,7 @@
       </picture>
       <div class="glide-card-overlay">
         <div class="glide-top-row">
-          <span class="pill-champagne">${p.catLabel}</span>
+          <span class="pill-champagne">${p.pillLabel || p.catLabel}</span>
           <span class="pill-dark">${p.duration} min · ${formatBRL(p.price)}</span>
         </div>
         <div class="glide-bottom">
@@ -696,8 +708,15 @@
     const totalMin = items.reduce((sum, p) => sum + p.duration, 0);
     const totalPrice = items.reduce((sum, p) => sum + p.price, 0);
 
-    document.getElementById('header-ritual-count').textContent = String(count);
-    document.getElementById('banner-ritual-count').textContent = String(count);
+    const headerRitualBtn = document.getElementById('header-ritual-btn');
+    if (headerRitualBtn) {
+      headerRitualBtn.hidden = count === 0;
+      document.getElementById('header-ritual-count').textContent = String(count);
+    }
+    const bannerLabel = document.getElementById('banner-ritual-label');
+    if (bannerLabel) {
+      bannerLabel.textContent = count > 0 ? `Abrir Meu Ritual (${count})` : 'Abrir Meu Ritual (0)';
+    }
 
     const dock = document.getElementById('floating-ritual-dock');
     if (dock) {
