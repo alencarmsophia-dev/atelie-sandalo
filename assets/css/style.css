@@ -1,3 +1,4 @@
+[hidden] { display: none !important; }
 /* ==========================================================================
    ATELIÊ SÂNDALO v3 — EDIÇÃO EDITORIAL CHAMPAGNE & VELVET NOIR
    Mobile-first, multi-tonal, zero green, 60fps GPU-accelerated animations
@@ -631,33 +632,58 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 .hero-glass-strip::-webkit-scrollbar { display: none; }
 
 .hero-mini-card {
-  flex: 0 0 206px;
+  flex: 0 0 232px;
   scroll-snap-align: start;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 15px;
-  border-radius: 16px;
-  background: rgba(20, 16, 14, 0.56);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(235, 210, 176, 0.18);
+  gap: 11px;
+  padding: 9px 13px 9px 9px;
+  border-radius: 18px;
+  background: rgba(20, 16, 14, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(235, 210, 176, 0.22);
   transition: border-color 0.25s, transform 0.25s, background 0.25s;
 }
 
 .hero-mini-card:hover {
   border-color: var(--champagne);
-  background: rgba(20, 16, 14, 0.78);
+  background: rgba(20, 16, 14, 0.82);
   transform: translateY(-2px);
 }
 
-.mini-num {
-  font-family: var(--serif);
+.mini-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(216, 178, 130, 0.65);
+  flex-shrink: 0;
+}
+
+.mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.mini-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.mini-arrow {
   font-size: 1.2rem;
   line-height: 1;
   color: var(--champagne);
-  font-weight: 600;
+  opacity: 0.85;
   flex-shrink: 0;
+  transition: transform 0.25s var(--ease);
+}
+
+.hero-mini-card:hover .mini-arrow {
+  transform: translateX(3px);
 }
 
 .hero-mini-card strong {

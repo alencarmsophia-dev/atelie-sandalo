@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=42" />
 </head>
 <body>
   <!-- FLOATING MORPHING HEADER -->
@@ -132,15 +132,15 @@
       <div class="hero-story-bars" role="tablist" aria-label="Cenas em destaque">
         <button type="button" class="story-bar is-active" data-story="0" aria-label="Cena 1: Estética Facial">
           <span class="story-bar-fill"></span>
-          <span class="story-bar-label">01 · Facial Glow</span>
+          <span class="story-bar-label">Facial Glow</span>
         </button>
         <button type="button" class="story-bar" data-story="1" aria-label="Cena 2: Ambiente Privativo">
           <span class="story-bar-fill"></span>
-          <span class="story-bar-label">02 · O Espaço</span>
+          <span class="story-bar-label">O Espaço</span>
         </button>
         <button type="button" class="story-bar" data-story="2" aria-label="Cena 3: Massagens">
           <span class="story-bar-fill"></span>
-          <span class="story-bar-label">03 · Massagens</span>
+          <span class="story-bar-label">Massagens</span>
         </button>
       </div>
 
@@ -167,32 +167,48 @@
 
         <div class="hero-glass-strip" aria-label="Acesso rápido aos serviços">
           <a href="#protocolos" class="hero-mini-card" data-jump-cat="facial">
-            <span class="mini-num">01</span>
-            <div>
+            <picture class="mini-thumb">
+              <source srcset="assets/img/protocolo-facial.webp" type="image/webp" />
+              <img src="assets/img/protocolo-facial.jpg" alt="Estética Facial" />
+            </picture>
+            <div class="mini-text">
               <strong>Estética Facial</strong>
               <span>Limpeza, peeling &amp; glow</span>
             </div>
+            <span class="mini-arrow" aria-hidden="true">&rsaquo;</span>
           </a>
           <a href="#protocolos" class="hero-mini-card" data-jump-cat="massagem">
-            <span class="mini-num">02</span>
-            <div>
+            <picture class="mini-thumb">
+              <source srcset="assets/img/protocolo-massagem.webp" type="image/webp" />
+              <img src="assets/img/protocolo-massagem.jpg" alt="Massagens" />
+            </picture>
+            <div class="mini-text">
               <strong>Massagens</strong>
               <span>Drenagem &amp; relaxamento</span>
             </div>
+            <span class="mini-arrow" aria-hidden="true">&rsaquo;</span>
           </a>
           <a href="#protocolos" class="hero-mini-card" data-jump-cat="cilios">
-            <span class="mini-num">03</span>
-            <div>
+            <picture class="mini-thumb">
+              <source srcset="assets/img/protocolo-cilios.webp" type="image/webp" />
+              <img src="assets/img/protocolo-cilios.jpg" alt="Cílios e Olhar" />
+            </picture>
+            <div class="mini-text">
               <strong>Cílios &amp; Olhar</strong>
               <span>Lash lifting &amp; brow</span>
             </div>
+            <span class="mini-arrow" aria-hidden="true">&rsaquo;</span>
           </a>
           <a href="#protocolos" class="hero-mini-card" data-jump-cat="depilacao">
-            <span class="mini-num">04</span>
-            <div>
+            <picture class="mini-thumb">
+              <source srcset="assets/img/protocolo-depilacao.webp" type="image/webp" />
+              <img src="assets/img/protocolo-depilacao.jpg" alt="Depilação Laser" />
+            </picture>
+            <div class="mini-text">
               <strong>Depilação Laser</strong>
               <span>Ponteira resfriada</span>
             </div>
+            <span class="mini-arrow" aria-hidden="true">&rsaquo;</span>
           </a>
         </div>
       </div>
@@ -731,6 +747,6 @@
     </div>
   </div>
 
-  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/app.js?v=42" defer></script>
 </body>
 </html>
