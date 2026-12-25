@@ -5,22 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ateliê Sândalo — Estética Avançada &amp; Bem-Estar</title>
   <meta name="description" content="Ateliê Sândalo em Imperatriz – MA. Tratamentos faciais, cílios, sobrancelhas, depilação a laser e rituais de spa sob medida com agendamento rápido." />
-  <meta name="theme-color" content="#FBF7F2" />
+  <meta name="theme-color" content="#1B1512" />
   <link rel="icon" type="image/png" href="assets/img/favicon-sandalo-v3.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style-v11.css" />
+  <link rel="stylesheet" href="assets/css/style-v12.css" />
 </head>
 <body>
   <!-- BARRA HAIRLINE DE PROGRESSO DE LEITURA -->
   <div class="reading-progress" aria-hidden="true"><span id="readingProgressBar"></span></div>
 
-  <!-- CABEÇALHO EDITORIAL COM LOGO TRANSPARENTE + NOME EM DESTAQUE -->
+  <!-- CABEÇALHO EDITORIAL COM MEDALHÃO ESCURO NA LOGO + NOME EM DESTAQUE -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#inicio" class="brand" aria-label="Ateliê Sândalo — Início">
-        <img src="assets/img/logo-sandalo-v3.png" alt="Emblema Ateliê Sândalo" class="brand-logo" width="54" height="54" />
+        <span class="brand-medallion">
+          <img src="assets/img/logo-sandalo-v3.png" alt="Emblema Ateliê Sândalo" class="brand-logo" width="44" height="44" />
+        </span>
         <span class="brand-wordmark">
           <strong>ATELIÊ SÂNDALO</strong>
           <small>ESTÉTICA &amp; BEM-ESTAR</small>
@@ -29,19 +31,8 @@
 
       <nav class="desktop-nav" aria-label="Navegação principal">
         <a href="#inicio" class="nav-link">Início</a>
-        <div class="nav-dropdown" id="desktopDropdown">
-          <button type="button" class="nav-link dd-trigger" aria-expanded="false" aria-haspopup="true">
-            <span>Tratamentos</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="dd-panel" role="menu">
-            <a href="#tratamentos" class="dd-item" data-filter-jump="Facial"><span>Tratamentos Faciais</span><small>Hydra &amp; Glow</small></a>
-            <a href="#tratamentos" class="dd-item" data-filter-jump="Cílios & Sobrancelhas"><span>Cílios &amp; Sobrancelhas</span><small>Lash &amp; Brow</small></a>
-            <a href="#tratamentos" class="dd-item" data-filter-jump="Corporal"><span>Corporal &amp; Laser</span><small>Alta precisão</small></a>
-            <a href="#tratamentos" class="dd-item" data-filter-jump="Spa"><span>Rituais de Spa</span><small>Relaxamento</small></a>
-          </div>
-        </div>
-        <a href="#resultados" class="nav-link">Resultados</a>
+        <a href="#tratamentos" class="nav-link">Tratamentos</a>
+        <a href="#resultados" class="nav-link">Antes &amp; Depois</a>
         <a href="#sobre" class="nav-link">Sobre</a>
         <a href="#depoimentos" class="nav-link">Avaliações</a>
       </nav>
@@ -56,61 +47,56 @@
     </div>
   </header>
 
-  <!-- MENU MOBILE SLIDE-IN COM ACCORDION ANIMADO -->
+  <!-- MENU MOBILE SLIDE-IN -->
   <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
   <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" hidden>
     <div class="mobile-drawer-head">
       <div class="mobile-brand-mini">
-        <img src="assets/img/logo-sandalo-v3.png" alt="" width="34" height="34" />
+        <span class="brand-medallion mini">
+          <img src="assets/img/logo-sandalo-v3.png" alt="" width="28" height="28" />
+        </span>
         <span>ATELIÊ SÂNDALO</span>
       </div>
       <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar menu">&times;</button>
     </div>
     <nav class="mobile-drawer-nav">
       <a href="#inicio" class="mob-link">Início</a>
-      <div class="mob-accordion" id="mobAccordion">
-        <button type="button" class="mob-acc-trigger" aria-expanded="false">
-          <span>Tratamentos</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="mob-acc-panel">
-          <div class="mob-acc-inner">
-            <a href="#tratamentos" class="mob-sublink" data-filter-jump="Todos">Ver Todos os Protocolos</a>
-            <a href="#tratamentos" class="mob-sublink" data-filter-jump="Facial">Tratamentos Faciais</a>
-            <a href="#tratamentos" class="mob-sublink" data-filter-jump="Cílios & Sobrancelhas">Cílios &amp; Sobrancelhas</a>
-            <a href="#tratamentos" class="mob-sublink" data-filter-jump="Corporal">Corporal &amp; Laser</a>
-            <a href="#tratamentos" class="mob-sublink" data-filter-jump="Spa">Rituais de Spa</a>
-          </div>
-        </div>
-      </div>
+      <a href="#tratamentos" class="mob-link">Tratamentos</a>
       <a href="#resultados" class="mob-link">Antes &amp; Depois</a>
+      <a href="#agendar" class="mob-link">Agendar Horário</a>
       <a href="#sobre" class="mob-link">Sobre o Ateliê</a>
       <a href="#depoimentos" class="mob-link">Avaliações</a>
     </nav>
     <div class="mobile-drawer-foot">
       <a href="#agendar" class="btn-caramel full magnetic">Agendar Horário</a>
-      <a href="https://wa.me/5599984731371?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20os%20tratamentos%20do%20Ateli%C3%AA%20S%C3%A2ndalo." target="_blank" rel="noopener noreferrer" class="mob-wa-text">WhatsApp · (99) 98473-1371</a>
+      <a href="https://wa.me/5599984731371?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20os%20tratamentos%20do%20Ateli%C3%AA%20S%C3%A2ndalo." target="_blank" rel="noopener noreferrer" class="mob-wa-text">WhatsApp · (99) 98473-1371</a>
     </div>
   </aside>
 
   <main id="inicio">
-    <!-- HERO EDITORIAL COM SHADER WEBGL DE SEDA LÍQUIDA + MOLDURA ARCO ORGÂNICO -->
+    <!-- SEÇÃO 1 (CLARA): HERO EDITORIAL + SHADER WEBGL DE SEDA LÍQUIDA + RABISCO CALIGRÁFICO -->
     <section class="hero-section">
       <canvas id="silkShader" class="silk-shader-canvas" aria-hidden="true"></canvas>
       <div class="hero-silk-glow" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="hero-eyebrow" data-construct="fade">ESTÉTICA AVANÇADA · IMPERATRIZ – MA</span>
+          <span class="hero-eyebrow" data-construct="slide-left">ESTÉTICA AVANÇADA · IMPERATRIZ – MA</span>
           <h1 class="hero-title" data-construct="rise">
             Realce sua<br />
             <span class="hero-title-row">
               <span>Beleza</span>
-              <em class="hero-script">Natural</em>
+              <span class="hero-script-wrap">
+                <em class="hero-script">Natural</em>
+                <svg class="hero-scribble" viewBox="0 0 220 22" fill="none" aria-hidden="true">
+                  <path class="svg-draw-line" d="M 6 15 C 52 5, 138 3, 214 12" stroke="#C29768" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="svg-draw-line delay-draw" d="M 38 19 C 92 14, 154 13, 196 17" stroke="#D8B68A" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+              </span>
             </span>
           </h1>
-          <p class="hero-subtitle" data-construct="rise">
-            Tratamentos faciais, corporais e rituais de spa personalizados para devolver luminosidade, leveza e confiança à sua pele.
+          <p class="hero-subtitle" data-construct="slide-left">
+            Tratamentos faciais, corporais e rituais de spa personalizados para revelar o viço e a luminosidade da sua pele com leveza.
           </p>
           <div class="hero-cta-row" data-construct="rise">
             <a href="#agendar" class="btn-caramel magnetic">Agendar Horário</a>
@@ -118,63 +104,58 @@
           </div>
         </div>
 
-        <!-- MOLDURA ARCO ARQUITETÔNICO COM TRAÇO DOURADO QUE SE DESENHA -->
         <div class="hero-visual" data-construct="curtain">
-          <div class="arch-stage" id="heroArchStage">
+          <div class="arch-stage" data-parallax-y="18">
             <svg class="arch-svg-frame" viewBox="0 0 420 520" fill="none" aria-hidden="true">
-              <path class="arch-draw-path" d="M 14 506 L 14 210 A 196 196 0 0 1 406 210 L 406 506 Z" stroke="#C49B6C" stroke-width="1.4" />
+              <path class="arch-draw-path" d="M 22 504 L 22 210 C 22 106, 106 22, 210 22 C 314 22, 398 106, 398 210 L 398 504 Z" stroke="#C29768" stroke-width="1.6" />
+              <path class="arch-draw-path arch-draw-inner" d="M 34 494 L 34 212 C 34 114, 112 36, 210 36 C 308 36, 386 114, 386 212 L 386 494 Z" stroke="rgba(194,151,104,0.42)" stroke-width="1" />
             </svg>
             <div class="arch-photo-mask">
               <picture>
                 <source srcset="assets/img/hero-editorial-v10.webp" type="image/webp" />
-                <img src="assets/img/hero-editorial-v10.jpg" alt="Pele iluminada e cuidado natural no Ateliê Sândalo" width="895" height="1120" fetchpriority="high" />
+                <img src="assets/img/hero-editorial-v10.jpg" alt="Pele iluminada e cuidado facial no Ateliê Sândalo" class="arch-photo" width="940" height="1140" fetchpriority="high" />
               </picture>
               <div class="arch-shimmer" aria-hidden="true"></div>
-            </div>
-            <div class="hero-float-note" data-parallax-speed="0.12">
-              <img src="assets/img/logo-sandalo-v3.png" alt="" width="26" height="26" />
-              <div>
-                <strong>Atendimento Exclusivo</strong>
-                <span>Protocolos sob medida</span>
-              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- FAIXA DOS 4 PILARES DE CONFIANÇA (EXATAMENTE COMO NA REFERÊNCIA) -->
-      <div class="trust-strip">
-        <div class="container trust-grid">
-          <div class="trust-item" data-construct="rise">
-            <span class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    <!-- SEÇÃO 2 (ESCURA — VELUDO ESPRESSO): 4 PILARES DE CONFIANÇA -->
+    <section class="trust-band-dark" aria-label="Diferenciais do Ateliê Sândalo">
+      <div class="container">
+        <div class="trust-strip-dark">
+          <div class="trust-item-dark" data-construct="slide-left">
+            <span class="trust-icon-dark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
             </span>
             <div>
               <strong>Protocolos Comprovados</strong>
               <span>Resultados reais e seguros</span>
             </div>
           </div>
-          <div class="trust-item" data-construct="rise">
-            <span class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.2l5-.7L12 3z"/></svg>
+          <div class="trust-item-dark" data-construct="rise">
+            <span class="trust-icon-dark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4L20 11l-5.4 2.6L12 19l-2.6-5.4L4 11l5.4-2.6L12 3z"/></svg>
             </span>
             <div>
-              <strong>Produtos Premium</strong>
-              <span>Dermocosméticos de ponta</span>
+              <strong>Ativos Dermocosméticos</strong>
+              <span>Fórmulas suaves de alta pureza</span>
             </div>
           </div>
-          <div class="trust-item" data-construct="rise">
-            <span class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>
+          <div class="trust-item-dark" data-construct="rise">
+            <span class="trust-icon-dark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
             </span>
             <div>
               <strong>Especialistas Dedicadas</strong>
-              <span>Cuidado individualizado</span>
+              <span>Atendimento individual e calmo</span>
             </div>
           </div>
-          <div class="trust-item" data-construct="rise">
-            <span class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="trust-item-dark" data-construct="slide-right">
+            <span class="trust-icon-dark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C12 21 5 15.5 5 10a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
             </span>
             <div>
               <strong>Ambiente Acolhedor</strong>
@@ -185,73 +166,104 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 2: TRATAMENTOS MAIS PROCURADOS (MOLDURA ARCO + FILTROS + SPOTLIGHT) -->
+    <!-- SEÇÃO 3 (CLARA): CARROSSEL HORIZONTAL SUAVE DE TODOS OS PROCEDIMENTOS (SEM PÍLULAS) -->
     <section class="section treatments-section" id="tratamentos">
       <div class="container">
         <div class="section-center-head" data-construct="rise">
-          <svg class="botanical-divider" viewBox="0 0 120 20" fill="none" aria-hidden="true">
-            <path class="svg-draw-line" d="M 4 10 L 46 10 M 74 10 L 116 10" stroke="#C49B6C" stroke-width="1" />
-            <path class="svg-draw-line" d="M 60 3 C 64 7, 64 13, 60 17 C 56 13, 56 7, 60 3 Z" stroke="#C49B6C" stroke-width="1.1" />
+          <svg class="botanical-divider" viewBox="0 0 180 26" fill="none" aria-hidden="true">
+            <path class="svg-draw-line" d="M 6 13 C 34 13, 52 13, 72 13" stroke="#C29768" stroke-width="1.1" stroke-linecap="round" />
+            <path class="svg-draw-line" d="M 108 13 C 128 13, 146 13, 174 13" stroke="#C29768" stroke-width="1.1" stroke-linecap="round" />
+            <path class="svg-draw-line delay-draw" d="M 90 3 C 96 8, 96 18, 90 23 C 84 18, 84 8, 90 3 Z" stroke="#C29768" stroke-width="1.2" />
+            <path class="svg-draw-line delay-draw" d="M 78 13 C 82 7, 98 7, 102 13 C 98 19, 82 19, 78 13 Z" stroke="rgba(194,151,104,0.55)" stroke-width="1" />
           </svg>
-          <h2 class="section-title">Nossos Tratamentos Mais Procurados</h2>
-          <p class="section-sub">Escolha seu protocolo ideal e toque para pré-selecionar direto na agenda.</p>
+          <h2 class="section-title">Nossos Procedimentos</h2>
+          <p class="section-sub">Deslize com o dedo ou toque para pausar e escolher o protocolo ideal para a sua pele.</p>
+          <div class="rail-hint" aria-hidden="true">
+            <span class="rail-hint-line"></span>
+            <span class="rail-hint-text">MOVIMENTO CONTÍNUO · ARRASTE PARA EXPLORAR</span>
+            <span class="rail-hint-line"></span>
+          </div>
         </div>
+      </div>
 
-        <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filtrar tratamentos">
-          <button type="button" class="filter-tab is-active" data-cat="Todos" role="tab" aria-selected="true">Todos</button>
-          <button type="button" class="filter-tab" data-cat="Facial" role="tab" aria-selected="false">Facial</button>
-          <button type="button" class="filter-tab" data-cat="Cílios & Sobrancelhas" role="tab" aria-selected="false">Cílios &amp; Sobrancelhas</button>
-          <button type="button" class="filter-tab" data-cat="Corporal" role="tab" aria-selected="false">Corporal</button>
-          <button type="button" class="filter-tab" data-cat="Spa" role="tab" aria-selected="false">Spa</button>
+      <!-- Trilho horizontal fluido (auto-glide 60 fps + pausa instantânea no toque/mouse) -->
+      <div class="treatments-rail-shell" data-construct="curtain-horizontal">
+        <div class="treatments-rail" id="treatmentsRail" aria-label="Carrossel horizontal de procedimentos">
+          <div class="treatments-track" id="treatmentsTrack"></div>
         </div>
-
-        <div class="treatments-grid" id="treatmentsGrid"></div>
       </div>
     </section>
 
-    <!-- SEÇÃO 3: ANTES & DEPOIS INTERATIVO COM MOLDURA ORGÂNICA -->
-    <section class="section ba-section" id="resultados">
+    <!-- SEÇÃO 4 (ESCURA — VELUDO CACAU): ANTES & DEPOIS COM RABISCOS ARQUITETÔNICOS -->
+    <section class="section section-dark ba-section" id="resultados">
+      <div class="dark-ambient-glow" aria-hidden="true"></div>
       <div class="container ba-grid">
-        <div class="ba-copy" data-construct="rise">
+        <div class="ba-copy" data-construct="slide-left">
           <span class="kicker">RESULTADOS VISÍVEIS</span>
-          <h2 class="section-title left">Antes &amp; Depois<br /><em>com leveza real.</em></h2>
+          <h2 class="section-title left">
+            Antes &amp; Depois<br />
+            <span class="accent-underline-wrap">
+              <em>com leveza real.</em>
+              <svg class="inline-scribble" viewBox="0 0 210 16" fill="none" aria-hidden="true">
+                <path class="svg-draw-line" d="M 4 11 C 62 3, 148 3, 206 10" stroke="#DFBD8F" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h2>
           <p class="section-lead">
             Arraste o controle sobre a imagem para comparar o viço, a uniformidade e a hidratação profunda após o protocolo <strong>HydraGlow Facial</strong>.
           </p>
-          <ul class="ba-points">
-            <li>Textura mais uniforme desde a primeira sessão</li>
-            <li>Hidratação profunda sem aspecto oleoso</li>
-            <li>Protocolo suave sem tempo de recuperação</li>
-          </ul>
+
+          <div class="ba-timeline-wrap">
+            <svg class="vertical-thread-svg" viewBox="0 0 16 140" fill="none" aria-hidden="true">
+              <path class="svg-draw-line" d="M 8 4 L 8 136" stroke="#DFBD8F" stroke-width="1.2" stroke-dasharray="3 4" />
+              <circle cx="8" cy="14" r="3.5" fill="#DFBD8F" />
+              <circle cx="8" cy="70" r="3.5" fill="#DFBD8F" />
+              <circle cx="8" cy="126" r="3.5" fill="#DFBD8F" />
+            </svg>
+            <ul class="ba-points">
+              <li>Textura mais uniforme desde a primeira sessão</li>
+              <li>Hidratação profunda sem aspecto oleoso</li>
+              <li>Protocolo suave sem tempo de recuperação</li>
+            </ul>
+          </div>
+
           <a href="#agendar" class="btn-caramel magnetic" data-select-treatment="HydraGlow Facial">Quero este Protocolo</a>
         </div>
 
-        <div class="ba-visual" data-construct="curtain">
-          <div class="ba-frame" id="baFrame">
-            <picture>
-              <source srcset="assets/img/ba-pele-depois.webp" type="image/webp" />
-              <img src="assets/img/ba-pele-depois.jpg" alt="Pele depois do tratamento" class="ba-img" width="900" height="700" loading="lazy" />
-            </picture>
-            <div class="ba-before-layer" id="baBeforeLayer">
+        <div class="ba-visual" data-construct="slide-right">
+          <div class="ba-ornament-wrap">
+            <svg class="corner-flourish corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path class="svg-draw-line" d="M 2 56 L 2 14 C 2 6, 6 2, 14 2 L 56 2" stroke="#DFBD8F" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <svg class="corner-flourish corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path class="svg-draw-line" d="M 62 8 L 62 50 C 62 58, 58 62, 50 62 L 8 62" stroke="#DFBD8F" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <div class="ba-frame" id="baFrame">
               <picture>
-                <source srcset="assets/img/ba-pele-antes.webp" type="image/webp" />
-                <img src="assets/img/ba-pele-antes.jpg" alt="Pele antes do tratamento" class="ba-img" width="900" height="700" loading="lazy" />
+                <source srcset="assets/img/ba-pele-depois.webp" type="image/webp" />
+                <img src="assets/img/ba-pele-depois.jpg" alt="Pele depois do tratamento" class="ba-img" width="900" height="700" loading="lazy" />
               </picture>
+              <div class="ba-before-layer" id="baBeforeLayer">
+                <picture>
+                  <source srcset="assets/img/ba-pele-antes.webp" type="image/webp" />
+                  <img src="assets/img/ba-pele-antes.jpg" alt="Pele antes do tratamento" class="ba-img" width="900" height="700" loading="lazy" />
+                </picture>
+              </div>
+              <span class="ba-tag ba-tag-left">Antes</span>
+              <span class="ba-tag ba-tag-right">Depois</span>
+              <div class="ba-divider" id="baDivider" aria-hidden="true">
+                <span class="ba-knob">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6-6 6-6"/><path d="M15 6l6 6-6 6"/></svg>
+                </span>
+              </div>
+              <input type="range" id="baRange" class="ba-range" min="8" max="92" value="50" aria-label="Comparar antes e depois" />
             </div>
-            <span class="ba-tag ba-tag-left">Antes</span>
-            <span class="ba-tag ba-tag-right">Depois</span>
-            <div class="ba-divider" id="baDivider" aria-hidden="true">
-              <span class="ba-knob">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l-6-6 6-6"/><path d="M15 6l6 6-6 6"/></svg>
-              </span>
-            </div>
-            <input type="range" id="baRange" class="ba-range" min="8" max="92" value="50" aria-label="Comparar antes e depois" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO 4: AGENDAMENTO INTERATIVO COM CALENDÁRIO & HORÁRIOS (ESTILO REFERÊNCIA) -->
+    <!-- SEÇÃO 5 (CLARA): AGENDAMENTO INTERATIVO COM CALENDÁRIO & HORÁRIOS -->
     <section class="section booking-section" id="agendar">
       <div class="container">
         <div class="section-center-head" data-construct="rise">
@@ -260,7 +272,7 @@
           <p class="section-sub">Escolha o tratamento, o melhor dia e horário — confirmamos imediatamente pelo WhatsApp.</p>
         </div>
 
-        <div class="booking-shell pm-card" data-construct="rise">
+        <div class="booking-shell pm-card" data-construct="bloom">
           <div class="booking-col">
             <label class="booking-label" for="bookingService">Tratamento selecionado</label>
             <select id="bookingService" class="booking-select"></select>
@@ -304,13 +316,17 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 5: SOBRE NÓS (EDITORIAL SPLIT + ARCO DA RECEPÇÃO + CONTADORES VIVOS) -->
-    <section class="section about-section" id="sobre">
+    <!-- SEÇÃO 6 (ESCURA — VELUDO ESPRESSO): SOBRE O ATELIÊ + ARCO DOURADO + CONTADORES -->
+    <section class="section section-dark about-section" id="sobre">
+      <div class="dark-ambient-glow right-glow" aria-hidden="true"></div>
       <div class="container">
         <div class="about-grid">
-          <div class="about-copy" data-construct="rise">
+          <div class="about-copy" data-construct="slide-left">
             <span class="kicker">SOBRE O ATELIÊ</span>
             <h2 class="about-quote">Beleza não é só como você parece, <em>é como você se sente.</em></h2>
+            <svg class="about-swirl-svg" viewBox="0 0 170 24" fill="none" aria-hidden="true">
+              <path class="svg-draw-line" d="M 4 14 C 36 2, 74 22, 114 10 C 134 4, 152 8, 166 14" stroke="#DFBD8F" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
             <p class="about-text">
               No <strong>Ateliê Sândalo</strong>, cada atendimento é pensado como uma pausa de calma e cuidado verdadeiro. Unimos tecnologia estética avançada, ativos suaves e um ambiente sereno para valorizar a sua beleza natural — sem exageros e sem pressa.
             </p>
@@ -318,16 +334,21 @@
           </div>
 
           <div class="about-arch-wrap" data-construct="curtain">
-            <div class="about-arch-frame">
-              <picture>
-                <source srcset="assets/img/espaco-recepcao-v10.webp" type="image/webp" />
-                <img src="assets/img/espaco-recepcao-v10.jpg" alt="Recepção arquitetônica em travertino do Ateliê Sândalo" width="895" height="1120" loading="lazy" />
-              </picture>
+            <div class="about-arch-stage" data-parallax-y="16">
+              <svg class="about-arch-svg" viewBox="0 0 420 520" fill="none" aria-hidden="true">
+                <path class="arch-draw-path" d="M 18 504 L 18 210 C 18 104, 104 18, 210 18 C 316 18, 402 104, 402 210 L 402 504 Z" stroke="#DFBD8F" stroke-width="1.5" />
+              </svg>
+              <div class="about-arch-frame">
+                <picture>
+                  <source srcset="assets/img/espaco-recepcao-v10.webp" type="image/webp" />
+                  <img src="assets/img/espaco-recepcao-v10.jpg" alt="Recepção arquitetônica em travertino do Ateliê Sândalo" width="895" height="1120" loading="lazy" />
+                </picture>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="stats-strip" data-construct="rise">
+        <div class="stats-strip-dark" data-construct="bloom">
           <div class="stat-box">
             <strong class="stat-num" data-count-to="7" data-suffix="+">0</strong>
             <span>Anos de Experiência</span>
@@ -344,16 +365,19 @@
       </div>
     </section>
 
-    <!-- SEÇÃO 6: O QUE NOSSAS CLIENTES DIZEM -->
+    <!-- SEÇÃO 7 (CLARA): O QUE NOSSAS CLIENTES DIZEM -->
     <section class="section reviews-section" id="depoimentos">
       <div class="container">
         <div class="section-center-head" data-construct="rise">
           <span class="kicker">DEPOIMENTOS</span>
           <h2 class="section-title">O Que Nossas Clientes Dizem</h2>
+          <svg class="quote-wave-svg" viewBox="0 0 150 18" fill="none" aria-hidden="true">
+            <path class="svg-draw-line" d="M 6 9 Q 38 1, 75 9 T 144 9" stroke="#C29768" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
         </div>
 
         <div class="reviews-grid">
-          <article class="review-card pm-card" data-construct="rise">
+          <article class="review-card pm-card" data-construct="slide-left">
             <div class="review-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <p class="review-text">“Experiência simplesmente maravilhosa. Minha pele saiu radiante na hora e o cuidado de toda a equipe faz a gente se sentir única.”</p>
             <div class="review-author">
@@ -377,7 +401,7 @@
             </div>
           </article>
 
-          <article class="review-card pm-card" data-construct="rise">
+          <article class="review-card pm-card" data-construct="slide-right">
             <div class="review-stars" aria-label="5 de 5 estrelas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <p class="review-text">“Fiz o Lash Lift e o Brow Lamination e ficou super natural e delicado. Atendimento pontual e carinho em cada detalhe.”</p>
             <div class="review-author">
@@ -393,12 +417,14 @@
     </section>
   </main>
 
-  <!-- RODAPÉ EDITORIAL -->
+  <!-- SEÇÃO 8 (ESCURA — OBSIDIANA ESPRESSO): RODAPÉ EDITORIAL -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="footer-logo-row">
-          <img src="assets/img/logo-sandalo-v3.png" alt="Ateliê Sândalo" width="44" height="44" />
+          <span class="brand-medallion">
+            <img src="assets/img/logo-sandalo-v3.png" alt="Ateliê Sândalo" width="40" height="40" />
+          </span>
           <div>
             <strong>ATELIÊ SÂNDALO</strong>
             <small>ESTÉTICA &amp; BEM-ESTAR</small>
@@ -439,6 +465,6 @@
   </button>
 
   <script src="assets/js/silk-shader-v10.js" defer></script>
-  <script src="assets/js/app-v10.js" defer></script>
+  <script src="assets/js/app-v12.js" defer></script>
 </body>
 </html>
