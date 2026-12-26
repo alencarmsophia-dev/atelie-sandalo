@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   Calendar,
+  ChevronRight,
+  Instagram,
   Check,
   Clock,
   ExternalLink,
@@ -16,13 +18,14 @@ import {
 import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 import { SilkShaderCanvas } from "@/components/ui/silk-shader-canvas";
 import {
-  BellIcon,
+  NotificationIcon,
   CopiedIcon,
   HeartIcon,
   SendIcon,
   SuccessIcon,
 } from "@/components/ui/animated-state-icons";
 import { SandaloFooter } from "@/components/ui/sandalo-footer";
+import { MenuMorphIcon } from "@/components/ui/menu-morph-icon";
 
 type Category = "Todos" | "Facial" | "Cílios & Sobrancelhas" | "Corporal" | "Spa";
 
@@ -150,6 +153,7 @@ export default function App() {
   const [selectedTime, setSelectedTime] = useState("10:30");
   const [clientName, setClientName] = useState("");
   const [toast, setToast] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   // Before / After slider state
   const [splitPct, setSplitPct] = useState(52);
@@ -223,7 +227,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-[#1F1814] selection:bg-[#C5A276]/30 selection:text-[#1F1814]">
       {/* #18 Tubelight Navbar original (topo no desktop, pílula elegante no mobile) */}
-      <NavBar items={navItems} />
+      <NavBar items={navItems} className="hidden md:block" />
 
       {/* 1. HERO VELVET ESPRESSO & CHAMPAGNE COM SILK SHADER WEBGL */}
       <section
@@ -236,37 +240,139 @@ export default function App() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1B1410]/45 via-transparent to-[#1B1410]/85"
         />
 
-        {/* Barra de marca discreta no topo */}
-        <div className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 pt-5 sm:px-8 md:px-12 md:pt-7">
-          <a href="#inicio" className="flex items-center gap-2.5">
-            <img
-              src="/assets/img/logo-sandalo-v4.png"
-              alt="Ateliê Sândalo"
-              className="h-9 w-9 object-contain sm:h-10 sm:w-10"
-            />
-            <div className="leading-none">
-              <span className="font-serif text-lg font-semibold tracking-[0.08em] text-[#FAF7F2] sm:text-xl">
-                ATELIÊ SÂNDALO
-              </span>
-              <span className="block text-[9px] uppercase tracking-[0.22em] text-[#DFC197]">
-                Imperatriz – MA
-              </span>
-            </div>
-          </a>
+        {/* Cabeçalho fixo com logo S ampliada, alinhamento óptico e botão Menu <-> X sem bolha */}
+        <header className="fixed top-0 left-0 right-0 z-[60] border-b border-[#DFC197]/15 bg-[#1B1410]/88 backdrop-blur-xl">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[72px] sm:px-8 md:px-12">
+            <a
+              href="#inicio"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 min-w-0"
+            >
+              <img
+                src="/assets/img/logo-sandalo-v4.png"
+                alt="Ateliê Sândalo"
+                className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
+              />
+              <div className="flex flex-col justify-center leading-none">
+                <span className="font-serif text-xl font-semibold tracking-[0.07em] text-[#FAF7F2] sm:text-2xl">
+                  ATELIÊ SÂNDALO
+                </span>
+                <span className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.24em] text-[#DFC197]">
+                  Imperatriz – MA
+                </span>
+              </div>
+            </a>
 
-          <a
-            href={`https://wa.me/${WHATSAPP}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-[#DFC197]/35 bg-[#FAF7F2]/10 px-3.5 py-2 text-xs font-semibold text-[#FAF7F2] backdrop-blur-md transition hover:border-[#DFC197] hover:bg-[#C5A276] hover:text-[#1B1410]"
-          >
-            <MessageCircle className="h-3.5 w-3.5 text-[#DFC197]" />
-            <span>WhatsApp</span>
-          </a>
-        </div>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  scrollToBooking();
+                }}
+                className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#DFC197] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1B1410] transition hover:bg-[#FAF7F2]"
+              >
+                <span>Agendar</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-expanded={menuOpen}
+                aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+                className="flex h-10 w-10 items-center justify-center bg-transparent p-0 text-[#DFC197] transition hover:opacity-80 md:hidden"
+              >
+                <MenuMorphIcon open={menuOpen} size={28} color="#DFC197" />
+              </button>
+            </div>
+          </div>
+        </header>
+
+        {/* Drawer mobile elegante controlado pelo mesmo ícone Menu <-> X */}
+        <AnimatePresence>
+          {menuOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setMenuOpen(false)}
+                className="fixed inset-0 z-[50] bg-black/65 backdrop-blur-sm md:hidden"
+              />
+              <motion.nav
+                initial={{ opacity: 0, y: -14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                aria-label="Menu principal mobile"
+                className="fixed top-16 left-0 right-0 z-[55] max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-[#DFC197]/20 bg-[#1B1410]/98 px-5 py-6 text-[#FAF7F2] shadow-2xl md:hidden"
+              >
+                <div className="space-y-2">
+                  {[
+                    { label: "Início", sub: "Conceito & beleza natural", href: "#inicio" },
+                    { label: "Nossos Procedimentos", sub: "8 protocolos · Facial, Cílios, Laser & Spa", href: "#tratamentos" },
+                    { label: "Antes & Depois", sub: "Resultados reais na pele", href: "#resultados" },
+                    { label: "Sobre o Ateliê", sub: "Nossa história & avaliações 4.9★", href: "#sobre" },
+                    { label: "Agendar & Mapa", sub: "Av. Bernardo Sayão, 1480", href: "#agendar" },
+                  ].map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-between rounded-2xl border border-[#DFC197]/15 bg-[#261D17]/80 px-4 py-3.5 transition hover:border-[#DFC197]/45"
+                    >
+                      <div>
+                        <p className="font-serif text-lg font-medium text-[#FAF7F2]">
+                          {item.label}
+                        </p>
+                        <p className="text-xs text-[#FAF7F2]/60">{item.sub}</p>
+                      </div>
+                      <ChevronRight className="h-4 w-4 text-[#DFC197]" />
+                    </a>
+                  ))}
+                </div>
+
+                <div className="mt-5 space-y-3 border-t border-[#DFC197]/15 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      scrollToBooking();
+                    }}
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#DFC197] px-5 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#1B1410]"
+                  >
+                    <Calendar className="h-4 w-4" />
+                    <span>Agendar Horário</span>
+                  </button>
+
+                  <div className="flex items-center justify-between px-1 text-xs text-[#FAF7F2]/70">
+                    <a
+                      href={`https://wa.me/${WHATSAPP}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:text-[#DFC197]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 text-[#DFC197]" />
+                      <span>(99) 98473-1371</span>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/ateliesandalo.itz"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 hover:text-[#DFC197]"
+                    >
+                      <Instagram className="h-3.5 w-3.5 text-[#DFC197]" />
+                      <span>@ateliesandalo.itz</span>
+                    </a>
+                  </div>
+                </div>
+              </motion.nav>
+            </>
+          )}
+        </AnimatePresence>
 
         {/* Conteúdo da Hero */}
-        <div className="relative z-10 mx-auto max-w-6xl px-5 pt-10 pb-14 sm:px-8 sm:pt-14 sm:pb-20 md:px-12">
+        <div className="relative z-10 mx-auto max-w-6xl px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-20 md:px-12 md:pt-32">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
             <motion.div
               initial={{ opacity: 0, y: 18 }}
@@ -317,7 +423,7 @@ export default function App() {
               transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-6"
             >
-              <div className="relative mx-auto max-w-md overflow-hidden rounded-[28px] border border-[#DFC197]/30 bg-[#251C17] shadow-[0_28px_70px_rgba(0,0,0,0.55)] lg:max-w-none">
+              <div className="relative mx-auto max-w-md overflow-hidden rounded-t-[180px] rounded-b-[28px] border border-[#DFC197]/35 bg-[#251C17] shadow-[0_28px_70px_rgba(0,0,0,0.55)] lg:max-w-none">
                 <div className="aspect-[4/4.6] sm:aspect-[16/12] w-full overflow-hidden">
                   <img
                     src="/assets/img/hero-editorial-v10.webp"
@@ -374,7 +480,7 @@ export default function App() {
             </div>
 
             <div className="flex flex-col gap-2.5 rounded-2xl border border-[#1F1814]/10 bg-[#FAF7F2] p-4 sm:flex-row sm:items-center">
-              <BellIcon size={32} color="#A67E4E" className="shrink-0" />
+              <NotificationIcon size={32} color="#A67E4E" className="shrink-0" />
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1F1814]">
                   Especialistas
