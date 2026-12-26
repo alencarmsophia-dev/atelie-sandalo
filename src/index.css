@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FAF7F2;
+  --foreground: #1F1814;
+  --primary: #C5A276;
+  --primary-foreground: #1F1814;
+  --muted: #F2ECE4;
+  --muted-foreground: #6E5E53;
+  --border: rgba(31, 24, 20, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF7F2;
+  color: #1F1814;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: #FAF7F2;
+  color: #1F1814;
+  overflow-x: clip;
+}
+
+/* Scrollbar limpa nas abas de filtro mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
